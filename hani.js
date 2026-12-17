@@ -381,7 +381,7 @@ setInterval(fit,350);
 /* Hani full-website training + greeting rules.
    Rule: 'Wa alaikum assalam' sirf salaam par. Hi/Hello par normal Hi jawab. */
 (function(){
-if(window.__haniTrained)return;window.__haniTrained=1;
+(function(){if(window.__haniTrained)return;window.__haniTrained=1;
 var SITE='https://www.theholyquran.site';
 var PAGES=[
 [['quran','koran','surah','juz','tilawat','recitation'],'Read Quran — Full Quran Reader','/read-quran/','Poora Quran: 114 Surahs, 30 Juz, search, Arabic, Urdu aur English tarjuma, audio. Neeche wala Quran button bhi yahi kholta hai.'],
@@ -465,7 +465,7 @@ window.haniLocalAnswer=localAnswer;
 /* Priority: greeting/training answers run before older handlers;
    dark button stays on top (never bottom). */
 (function(){
-function addMsg(text,who){var box=document.getElementById('haniMsgs');if(!box)return;var d=document.createElement('div');d.style.cssText='margin:8px 0;padding:11px 13px;border-radius:16px;white-space:pre-wrap;line-height:1.55;'+(who==='user'?'margin-left:36px;background:#0f766e;color:#fff':'margin-right:24px;background:rgba(15,118,110,.12)');d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight;}
+(function(){function addMsg(text,who){var box=document.getElementById('haniMsgs');if(!box)return;var d=document.createElement('div');d.style.cssText='margin:8px 0;padding:11px 13px;border-radius:16px;white-space:pre-wrap;line-height:1.55;'+(who==='user'?'margin-left:36px;background:#0f766e;color:#fff':'margin-right:24px;background:rgba(15,118,110,.12)');d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight;}
 function handle(q){if(!window.haniLocalAnswer)return false;var a=window.haniLocalAnswer(q);if(!a)return false;addMsg(q,'user');addMsg(a,'bot');return true;}
 window.addEventListener('submit',function(e){if(!e.target||e.target.id!=='haniForm')return;var input=document.getElementById('haniInput');var q=input?input.value.trim():'';if(q&&handle(q)){e.preventDefault();e.stopPropagation();if(input)input.value='';}},true);
 window.addEventListener('click',function(e){var chip=e.target&&e.target.closest?e.target.closest('.hani-chip'):null;if(chip&&chip.dataset.q&&handle(chip.dataset.q)){e.preventDefault();e.stopPropagation();}},true);
