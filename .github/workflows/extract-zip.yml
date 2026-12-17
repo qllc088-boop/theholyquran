@@ -1,0 +1,57 @@
+name: Extract site zip
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip to repository root
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="quran-github-pages-2026-12-17.zip"
+          test -f "$ZIP"
+          rm -rf /tmp/site-extract
+          mkdir -p /tmp/site-extract
+          unzip -q -o "$ZIP" -d /tmp/site-extract
+          rm -rf /tmp/site-extract/__MACOSX
+          find /tmp/site-extract -name ".DS_Store" -delete
+          SRC="/tmp/site-extract"
+          if [ ! -f "$SRC/index.html" ]; then
+            COUNT=$(find "$SRC" -mindepth 1 -maxdepth 1 | wc -l)
+            ONLY=$(find "$SRC" -mindepth 1 -maxdepth 1 -print -quit)
+            if [ "$COUNT" -eq 1 ] && [ -d "$ONLY" ] && [ -f "$ONLY/index.html" ]; then
+              SRC="$ONLY"
+            fi
+          fi
+          if [ ! -f "$SRC/index.html" ]; then
+            FOUND=$(find "$SRC" -name index.html -print -quit)
+            if [ -n "$FOUND" ]; then
+              SRC=$(dirname "$FOUND")
+            fi
+          fi
+          echo "Extracted contents:"
+          find /tmp/site-extract -maxdepth 3 -print | sort | head -n 200
+          test -f "$SRC/index.html"
+          cp -a "$SRC"/. ./
+          rm -f CNAME
+          touch .nojekyll
+          rm -f "$ZIP"
+      - name: Commit extracted site
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Extract Quran site for GitHub Pages"
+            git push
+          fi
