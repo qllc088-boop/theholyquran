@@ -490,7 +490,7 @@ function translate(){
   if(!orig.has(n))orig.set(n,n.nodeValue);
   var raw=orig.get(n),key=raw.trim();
   if(!key)return;
-  n.nodeValue=(l==='roman'||!map[key])?raw:raw.replace(key,map[key]);
+  var nv=(l==='roman'||!map[key])?raw:raw.replace(key,map[key]);if(n.nodeValue!==nv)n.nodeValue=nv;
  });
  applying=false;
 }
