@@ -35,7 +35,7 @@ function tag(){
  if(wrap&&!reader.querySelector('.ql-popular')){
    var row=document.createElement('div');row.className='ql-popular';
    row.innerHTML='<span>Mashhoor Suratein:</span>';
-   [['Surah Yaseen','Yaseen'],['Surah Al-Kahf','Al-Kahf'],['Surah Al-Mulk','Al-Mulk'],['Surah Al-Ikhlas','Al-Ikhlas'],['Ayatul Kursi','Al-Baqarah']].forEach(function(p){
+   [['Surah Yaseen','36'],['Surah Al-Kahf','18'],['Surah Al-Mulk','67'],['Surah Al-Ikhlas','112'],['Ayatul Kursi','2:255']].forEach(function(p){
      var b=document.createElement('button');b.type='button';b.textContent=p[0];
      b.addEventListener('click',function(){
        if(!input)return;
