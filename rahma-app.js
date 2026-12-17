@@ -147,7 +147,7 @@ function toggleBookmark(ref,btn){
 function loadVerseOfDay(){
   var now=new Date(),start=new Date(now.getFullYear(),0,0);
   var day=Math.floor((now-start)/86400000);
-  var n=((day*37)%6236)+1;
+  var refs=["2:152","13:28","94:5","94:6","2:286","65:3","3:139","40:60","14:7","2:153","93:5","55:13","8:46","3:200"];var n=refs[day%refs.length];
   api("/ayah/"+n+"/editions/quran-uthmani,en.asad,ur.jalandhry").then(function(j){
     var ar=j.data[0],tx=lang==="ur"?j.data[2]:j.data[1];
     $("verseArabic").textContent=ar.text;
