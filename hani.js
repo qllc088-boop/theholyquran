@@ -103,7 +103,7 @@ function answer(q){
  for(var i=0;i<KB.length;i++){if(KB[i][0].test(low)||KB[i][0].test(q))return Promise.resolve(KB[i][1]);}
  var n=surahNumber(q);
  if(n){
-  return Promise.all([fetchJSON('https://api.alquran.cloud/v1/read-quran/'+n+'/en.asad'),fetchJSON('https://api.alquran.cloud/v1/read-quran/'+n+'/ur.jalandhry')]).then(function(res){
+  return Promise.all([fetchJSON('https://api.alquran.cloud/v1/surah/'+n+'/en.asad'),fetchJSON('https://api.alquran.cloud/v1/surah/'+n+'/ur.jalandhry')]).then(function(res){
    var en=res[0].data,ur=res[1].data;
    return 'Surah '+en.englishName+' ('+en.englishNameTranslation+') is chapter '+n+', revealed in '+en.revelationType+', with '+en.numberOfAyahs+' ayahs.\n\nFirst ayah meaning: "'+en.ayahs[0].text+'"\n\nاردو ترجمہ (پہلی آیت): '+ur.ayahs[0].text+'\n\nRead/listen here: /read-quran/ and /quran-audio/ — choose Arabic only, Arabic+Urdu, or Arabic+English audio.';
   }).catch(function(){return 'Surah '+SURAH_NAMES[n-1]+' is chapter '+n+' of the Quran. Open Read Quran on this site to read it with Urdu and English translation, or Quran Audio to listen ayah by ayah.';});
@@ -152,14 +152,14 @@ function playSurah(n){
  var player=$('#player'),st=$('#status');if(!player)return;playingSurah=n;queue=[];qi=0;
  var name=SURAH_NAMES[n-1]||('Surah '+n);
  if(mode()==='ar'){
-  player.src='https://cdn.islamic.network/read-quran/audio-surah/128/ar.alafasy/'+n+'.mp3';
+  player.src='https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/'+n+'.mp3';
   if(st)st.textContent='Playing '+name+' — Arabic only';
   player.onended=null;player.play();return;
  }
  var trans=mode()==='ar-ur'?'ur.khan':'en.walk';
  var label=mode()==='ar-ur'?'Urdu':'English';
  if(st)st.textContent='Loading '+name+' — Arabic + '+label+' translation…';
- fetchJSON('https://api.alquran.cloud/v1/read-quran/'+n+'/editions/ar.alafasy,'+trans).then(function(res){
+ fetchJSON('https://api.alquran.cloud/v1/surah/'+n+'/editions/ar.alafasy,'+trans).then(function(res){
   var ar=res.data[0].ayahs,tr=res.data[1].ayahs;
   ar.forEach(function(a,i){queue.push({src:a.audio,label:name+' • Ayah '+(i+1)+'/'+ar.length+' • Arabic'});if(tr[i]&&tr[i].audio)queue.push({src:tr[i].audio,label:name+' • Ayah '+(i+1)+'/'+ar.length+' • '+label+' translation'});});
   playQueue();
@@ -185,7 +185,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 ;/* Rahma v12: mobile-perfect, clear hero, keyboard-safe Hani, full-site training, 10 free API fallbacks */
 (function(){
 'use strict';
-if(window.__rahmaV12)return;window.__rahmaV12=1;
+(function(){'use strict';if(window.__rahmaV12)return;window.__rahmaV12=1;
 function $(s,r){return (r||document).querySelector(s)}
 function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
