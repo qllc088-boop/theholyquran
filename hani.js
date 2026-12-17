@@ -389,7 +389,7 @@ var PAGES=[
 [['99 names','allah ke naam','asma ul husna','names of allah'],'99 Names of Allah','/99-names-of-allah/','Allah Taala ke 99 naam maani ke saath.'],
 [['calendar','hijri','islamic date','chand'],'Islamic Calendar','/islamic-calendar/','Hijri tareekh aur Islamic mahine.'],
 [['ramadan','roza','sehri','iftar'],'Ramadan','/ramadan/','Ramadan guide, roza, sehri aur iftar ki maloomat.'],
-[['quran audio','audio sunna','audio','sunna','listen quran','qari'],'Quran Audio','/quran-audio/','Quran ki tilawat audio mein sunain.'],
+[['audio urdu translation','urdu translation audio','quran audio','audio sunna','audio','sunna','listen quran','qari'],'Quran Audio','/quran-audio/','Quran ki tilawat audio mein sunain.'],
 [['bookmark','save ayat','saved'],'Bookmarks','/bookmarks/','Save ki hui ayatein aur pages yahan milte hain.'],
 [['search quran','ayat search','lafz search'],'Search Quran','/search/','Quran mein lafz ya ayat search karein.'],
 [['tafseer','tafsir'],'Tafseer','/tafseer/','Ayat ki tafseer parhain.'],
