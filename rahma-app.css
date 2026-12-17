@@ -94,3 +94,12 @@ html,body{overflow-x:hidden!important;scroll-behavior:auto!important}
 #haniPanel{bottom:calc(150px + env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 170px)!important;z-index:70!important}
 #profilePanel,#profileSheet,.profile-panel,.profile-sheet,.profile-modal{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;z-index:999!important}
 @media(max-width:640px){.picHaniBtn,.hani-fab{height:48px!important;font-size:14px!important}body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}}
+
+/* 2026-12-18 CLS/speed: final design early, reserve space, no text shift PC+mobile */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff8e7;color:#173b2a;zoom:.86;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+main{min-height:100vh}
+#surahGrid,.surah-grid,#surahList,.surah-list{min-height:4200px}
+body>section{visibility:hidden}
+body.rahma-loaded>section{visibility:visible}
+@media(max-width:900px){#surahGrid,.surah-grid,#surahList,.surah-list{min-height:6200px}*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
