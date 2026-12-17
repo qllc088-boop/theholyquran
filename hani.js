@@ -469,7 +469,7 @@ window.haniLocalAnswer=localAnswer;
 function handle(q){if(!window.haniLocalAnswer)return false;var a=window.haniLocalAnswer(q);if(!a)return false;addMsg(q,'user');addMsg(a,'bot');return true;}
 window.addEventListener('submit',function(e){if(!e.target||e.target.id!=='haniForm')return;var input=document.getElementById('haniInput');var q=input?input.value.trim():'';if(q&&handle(q)){e.preventDefault();e.stopPropagation();if(input)input.value='';}},true);
 window.addEventListener('click',function(e){var chip=e.target&&e.target.closest?e.target.closest('.hani-chip'):null;if(chip&&chip.dataset.q&&handle(chip.dataset.q)){e.preventDefault();e.stopPropagation();}},true);
-function placeThemeBtn(){var b=document.getElementById('themeBtn');if(!b)return;
+function placeThemeBtn(){var b=document.getElementById('themeBtn');if(!b)return;b.style.setProperty('width','auto','important');b.style.setProperty('height','auto','important');b.style.setProperty('flex','0 0 auto','important');b.style.setProperty('font-size','14px','important');b.style.setProperty('padding','9px 13px','important');b.style.setProperty('border-radius','999px','important');
  if(b.closest&&b.closest('header,nav,.topbar')){b.style.setProperty('position','static','important');b.style.setProperty('bottom','auto','important');b.style.setProperty('left','auto','important');}
  else{b.style.setProperty('position','fixed','important');b.style.setProperty('top','12px','important');b.style.setProperty('right','76px','important');b.style.setProperty('bottom','auto','important');b.style.setProperty('left','auto','important');b.style.setProperty('z-index','10000','important');}}
 var tries=0;var timer=setInterval(function(){placeThemeBtn();if(++tries>20)clearInterval(timer);},500);
