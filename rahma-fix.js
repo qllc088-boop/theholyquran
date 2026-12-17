@@ -28,7 +28,7 @@ function removeDonate(root){
   });
 }
 function cleanNewHomepage(){
-  if(!document.getElementById('langSelect'))return;
+  if(!document.getElementById('langSelect'))return;   var tb=document.getElementById('themeBtn');if(tb&&tb.textContent.trim()!=='◐')tb.textContent='◐';   document.querySelectorAll('main > *,body > *').forEach(function(el){var x=el.textContent||'';if(x.indexOf('Reading the Quran is easy')>-1&&x.indexOf('Read, listen to')===-1)el.remove();});
   document.querySelectorAll('select').forEach(function(el){
     if(el.id!=='langSelect'){(el.closest('label')||el).remove();}
   });
