@@ -42,7 +42,7 @@ function build(){
  var s=document.createElement('section');s.id='picHome';
  s.innerHTML='<div class="pic-top"><div class="pic-logo">☪ Rahma<span>.</span></div><div class="pic-icons"><a href="/reminders/" aria-label="Reminders">🔔</a><a href="/bookmarks/" aria-label="Profile">👤</a></div></div>'
  +'<div class="pic-hello"><div><h1>Hello Friend 👋</h1><p>May Allah bless your day.<br>What would you like to read today?</p></div>'
- +'<button class="pic-hani" id="picHani" type="button"><span class="face">🧕🏽</span><small>Ask <b>Hani</b></small></button></div>'
+ +'<button class="pic-hani" id="picHani" type="button"><span class="face">🧕🏽</span><small><b>Hani</b></small></button></div>'
  +'<label class="pic-search">🔍<input id="picSearch" type="search" placeholder="Search Quran, surah or verse…" aria-label="Search Quran"></label>'
  +'<nav class="pic-tabs"><button class="on" type="button">All</button><a href="/juz/">Juz</a><a href="/bookmarks/">Bookmarks</a><button id="picRecent" type="button">Recently</button></nav>'
  +'<div class="pic-verse"><small>Verse of the Day</small><div class="ar">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</div><p>“Indeed, with hardship comes ease.” <b>— Surah Ash-Sharh 94:6</b></p></div>'
@@ -65,9 +65,9 @@ function build(){
 function fillCards(){
  var tries=0;
  var iv=setInterval(function(){
-  tries++;
-  var btns=[].slice.call(document.querySelectorAll('main button')).filter(function(b){return /verses/.test(b.textContent)&&/^\d/.test(b.textContent.trim())&&!b.closest('#picHome');});
-  if(btns.length<10&&tries<25)return;
+  tries++;document.querySelectorAll('button').forEach(function(b){if(b.textContent.trim()==='Ask Hani')b.style.setProperty('display','none','important');});
+  var btns=[].slice.call(document.querySelectorAll('button')).filter(function(b){return /verses/.test(b.textContent)&&/^\d/.test(b.textContent.trim())&&!b.closest('#picHome');});
+  if(btns.length<10&&tries<150)return;
   clearInterval(iv);
   var grid=document.getElementById('picGrid');if(!grid)return;grid.innerHTML='';
   btns.slice(0,114).forEach(function(b){
