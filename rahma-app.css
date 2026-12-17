@@ -115,3 +115,5 @@ body.rahma-loaded main{visibility:visible}
 body>section{visibility:hidden!important}
 body.rahma-section>section{visibility:visible!important}
 @media(max-width:900px){#surahGrid{min-height:9000px}}
+
+.juzcard,.juzcard *{transform:none!important;rotate:none!important}.juzcard span{background:none!important;position:static!important}
