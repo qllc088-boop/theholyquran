@@ -186,3 +186,5 @@ add();document.addEventListener('DOMContentLoaded',add);setTimeout(add,600);setT
 (function(){var s=document.createElement('style');s.textContent='#rahmaHaniTop{display:none!important}';(document.head||document.documentElement).appendChild(s);})();
 /* v22: Juz number seedha, language select overlap band */
 (function(){var s=document.createElement('style');s.textContent='.card .num,.num{transform:none!important;rotate:0deg!important}select{max-width:170px}';(document.head||document.documentElement).appendChild(s);})();
+/* v23: language select neeche, top overlap band */
+(function(){function fix(){document.querySelectorAll('select').forEach(function(s){if(s.textContent.indexOf('Roman Urdu')>-1){s.style.setProperty('position','fixed','important');s.style.setProperty('top','auto','important');s.style.setProperty('bottom','calc(96px + env(safe-area-inset-bottom))','important');s.style.setProperty('left','12px','important');s.style.setProperty('right','auto','important');s.style.setProperty('width','170px','important');s.style.setProperty('z-index','59','important');}});}fix();setTimeout(fix,700);setTimeout(fix,1800);})();
