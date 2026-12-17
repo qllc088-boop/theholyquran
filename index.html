@@ -22,7 +22,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://api.alquran.cloud">
 <link rel="preconnect" href="https://cdn.islamic.network">
-<link rel="stylesheet" href="/rahma-app.css?v=8">
+<link rel="stylesheet" href="/rahma-app.css?v=9">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Rahma — The Holy Quran","url":"https://www.theholyquran.site/","inLanguage":["en","ur","ar"],"potentialAction":{"@type":"SearchAction","target":"https://www.theholyquran.site/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 </head>
 <body>
@@ -164,8 +164,8 @@
   </nav>
   <p class="muted">© <span id="year"></span> Rahma · theholyquran.site</p>
 </footer>
-<script src="/rahma-app.js?v=8" defer></script>
-<script src="/rahma-fix.js?v=8" defer></script>
-<script src="/hani.js" defer></script>
+<script src="/rahma-app.js?v=9" defer></script>
+<script src="/rahma-fix.js?v=9" defer></script>
+<button id="haniBtn" type="button" class="primary" style="position:fixed;right:1rem;bottom:1rem;z-index:60">Ask Hani</button><script>document.getElementById('haniBtn').addEventListener('click',function(){this.remove();var s=document.createElement('script');s.src='/hani.js';document.body.appendChild(s);});</script><!-- hani.js loads on demand so the new homepage language stays clean -->
 </body>
 </html>
