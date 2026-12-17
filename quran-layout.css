@@ -1,0 +1,37 @@
+/* Rahma Quran layout - original design: search-first reader, slim header,
+   Surah/Juz tabs, clean surah cards, uncluttered verse reader.
+   Branding, colours and wording are Rahma's own. */
+:root{--ql-green:#0a5c36;--ql-green2:#0e7a47;--ql-gold:#c9a227;--ql-ink:#17211b;--ql-muted:#5d6b62;--ql-line:#e2e8e2;--ql-bg:#f7f8f6;--ql-card:#fff}
+html{scroll-behavior:smooth}
+body{background:var(--ql-bg)!important;color:var(--ql-ink);padding-bottom:78px}
+header{position:sticky!important;top:0;z-index:60;background:rgba(255,255,255,.96)!important;backdrop-filter:blur(10px);border-bottom:1px solid var(--ql-line);box-shadow:none!important}
+header nav a{white-space:nowrap;font-size:15px!important;padding:8px 10px!important;border-radius:999px}
+header nav a:hover{background:#eef5f0;color:var(--ql-green)!important}
+[aria-label="Quran Majeed reader"]{max-width:1120px;margin:0 auto;padding:18px 16px 8px;box-sizing:border-box}
+.ql-hero{border-radius:20px!important;padding:34px 24px 28px!important;margin:6px auto 18px!important;max-width:980px;text-align:center;box-shadow:0 10px 30px rgba(10,92,54,.16)}
+.ql-hero h2{margin:10px 0 6px!important}
+.ql-searchwrap{max-width:820px;margin:0 auto 10px!important;background:var(--ql-card);border:1px solid var(--ql-line);border-radius:16px;padding:12px;box-shadow:0 6px 22px rgba(23,33,27,.07)}
+.ql-searchwrap input{height:56px!important;font-size:18px!important;border-radius:999px!important;border:1px solid var(--ql-line)!important;padding:0 22px!important;box-sizing:border-box}
+.ql-searchwrap input:focus{outline:2px solid var(--ql-green2);outline-offset:1px}
+.ql-popular{max-width:820px;margin:4px auto 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:14px;color:var(--ql-muted)}
+.ql-popular button{background:#fff;border:1px solid var(--ql-line);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;color:var(--ql-green);font-weight:600}
+.ql-popular button:hover{border-color:var(--ql-green2);background:#eef5f0}
+.ql-toolbar{position:sticky;top:66px;z-index:50;max-width:980px;margin:0 auto 18px!important;background:rgba(255,255,255,.97);border:1px solid var(--ql-line);border-radius:999px;padding:8px 12px;box-shadow:0 6px 20px rgba(23,33,27,.08);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.ql-toolbar button{border-radius:999px!important;min-height:40px}
+.ql-viewtoggle{display:inline-flex;border:1px solid var(--ql-line);border-radius:999px;overflow:hidden;margin-left:4px}
+.ql-viewtoggle button{border:0;background:#fff;padding:8px 14px;cursor:pointer;font:inherit;font-weight:600;color:var(--ql-muted)}
+.ql-viewtoggle button[aria-pressed="true"]{background:var(--ql-green);color:#fff}
+.ql-stats{max-width:980px;margin:28px auto 8px!important;border-radius:16px!important}
+.ql-surah-grid{display:grid!important;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1120px;margin:0 auto}
+.ql-surah-card{background:var(--ql-card)!important;border:1px solid var(--ql-line)!important;border-radius:14px!important;padding:18px!important;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s;width:100%;box-sizing:border-box}
+.ql-surah-card:hover{border-color:var(--ql-green2)!important;box-shadow:0 8px 22px rgba(10,92,54,.12);transform:translateY(-2px)}
+.ql-verse{background:var(--ql-card);border:1px solid var(--ql-line);border-radius:14px;padding:26px 28px;margin:0 auto 14px;max-width:920px;box-sizing:border-box}
+.ql-reading .ql-trans{display:none!important}
+.ql-reading .ql-verse{border:0;border-radius:0;border-bottom:1px solid var(--ql-line);padding:18px 8px;margin-bottom:0}
+.ql-cookie{max-width:720px!important;border-radius:16px!important;box-shadow:0 14px 40px rgba(0,0,0,.2)}
+.ql-hani{bottom:92px!important;right:14px!important;z-index:55!important}
+[data-theme="dark"]{--ql-bg:#0d1511;--ql-card:#14201a;--ql-ink:#e8f0ea;--ql-muted:#a9bab0;--ql-line:#26362c}
+[data-theme="dark"] header,[data-theme="dark"] .ql-toolbar{background:rgba(16,26,20,.97)!important}
+[data-theme="dark"] .ql-popular button,[data-theme="dark"] .ql-viewtoggle button{background:#14201a}
+@media(max-width:900px){.ql-surah-grid{grid-template-columns:repeat(2,1fr)}header nav{overflow-x:auto;flex-wrap:nowrap!important}}
+@media(max-width:640px){body{padding-bottom:84px}[aria-label="Quran Majeed reader"]{padding:10px 10px 4px}.ql-hero{padding:24px 14px 20px!important;border-radius:16px!important}.ql-hero h2{font-size:26px!important}.ql-searchwrap{padding:8px;border-radius:14px}.ql-searchwrap input{height:52px!important;font-size:16px!important}.ql-toolbar{top:58px;border-radius:18px;padding:8px;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.ql-toolbar button{flex:0 0 auto}.ql-surah-grid{grid-template-columns:1fr;gap:10px}.ql-surah-card{padding:15px!important}.ql-verse{padding:18px 14px;border-radius:12px}.ql-popular{justify-content:flex-start}.ql-cookie{left:10px!important;right:10px!important;bottom:86px!important;width:auto!important}.ql-hani{bottom:150px!important;right:10px!important;transform:scale(.92);transform-origin:bottom right}header nav a{font-size:14px!important;padding:7px 8px!important}}
