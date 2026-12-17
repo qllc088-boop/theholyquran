@@ -1,1 +1,20 @@
-!function(){var e=window.RAHMA_BASE||"./",a=location.pathname;function t(e,a){try{localStorage.setItem(e,JSON.stringify(a))}catch(e){}}function r(e,a){try{return JSON.parse(localStorage.getItem(e))||a}catch(e){return a}}/read-quran|translation|tafseer|quran-audio/.test(a)&&t("rahmaLastRead",{title:document.title.replace(/\s*\|.*$/,""),url:location.href,date:(new Date).toISOString()});var n=(new Date).toDateString(),o=r("rahmaStreak",{count:0,last:""});if(o.last!==n){var i=new Date(Date.now()-864e5).toDateString();o.count=o.last===i?o.count+1:1,o.last=n,t("rahmaStreak",o)}window.rahmaBookmarkPage=function(){var e=r("rahmaBookmarks",[]),a=document.title.replace(/\s*\|.*$/,"");e.some(function(e){return e.url===location.href})?window.rahmaBanner&&rahmaBanner("Already in your bookmarks.",3e3):(e.unshift({type:"Page",title:a,url:location.href,date:n}),t("rahmaBookmarks",e.slice(0,200)),window.rahmaBanner&&rahmaBanner("Saved to Bookmarks ✓",3e3))};/\/(theholyquran\/?)?$/.test(a)&&document.querySelector("nav");if(document.querySelector("nav")&&!document.getElementById("rahmaQuickBar")){var c=document.createElement("nav");c.id="rahmaQuickBar",c.setAttribute("aria-label","Quick"),c.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:9998;display:flex;background:#05603a;box-shadow:0 -4px 18px rgba(0,0,0,.25);padding:6px 4px calc(6px + env(safe-area-inset-bottom))",[["Home",""],["Namaz","namaz-times/"],["Quran","read-quran/"],["Bookmarks","bookmarks/"],["Reminders","reminders/"]].forEach(function(t){var r=document.createElement("a");r.href=e+t[1],r.textContent=t[0];var n=t[1]&&a.indexOf(t[1].replace("/",""))>-1;r.style.cssText="flex:1;text-align:center;color:#fff;text-decoration:none;font:700 12px system-ui;padding:8px 2px;border-radius:9px;"+(n?"background:rgba(255,255,255,.22)":""),c.appendChild(r)}),document.body.appendChild(c),document.body.style.paddingBottom="76px";var d=document.getElementById("themeBtn");d&&(d.style.bottom="84px")}}();
+(function(){
+var base=window.RAHMA_BASE||'../',path=location.pathname;
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+if(path!=='/'&&path!=='/index.html')save('rahmaLastRead',{title:document.title,url:location.href,at:Date.now()});
+var today=new Date().toISOString().slice(0,10),streak=load('rahmaStreak',{count:0,last:''});
+if(streak.last!==today){var y=new Date(Date.now()-864e5).toISOString().slice(0,10);streak.count=streak.last===y?streak.count+1:1;streak.last=today;save('rahmaStreak',streak);}
+window.bookmarkPage=function(title,url){var b=load('rahmaBookmarks',[]);if(!b.some(function(x){return x.url===url;}))b.unshift({title:title||document.title,url:url||location.href,at:Date.now()});save('rahmaBookmarks',b.slice(0,100));alert('Bookmark save ho gaya.');};
+function init(){
+ if(document.getElementById('rahmaQuickbar'))return;
+ var s=document.createElement('style');
+ s.textContent='#rahmaQuickbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:9998;display:flex;gap:2px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border:1px solid #e3ded2;border-bottom:0;border-radius:18px 18px 0 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.12);width:min(560px,100%)}#rahmaQuickbar a{flex:1;text-align:center;color:#43514a;text-decoration:none;font:700 11px system-ui;padding:4px 2px;border-radius:12px}#rahmaQuickbar a span{display:block;font-size:20px;line-height:1.2}#rahmaQuickbar a.active{color:#0b6b4f;background:#e8f3ee}body{padding-bottom:86px}';
+ document.head.appendChild(s);
+ var items=[['🏠','Home',''],['🕌','Namaz','namaz-times/'],['📖','Quran','read-quran/'],['🔖','Bookmarks','bookmarks/'],['🔔','Reminders','reminders/']];
+ var nav=document.createElement('nav');nav.id='rahmaQuickbar';nav.setAttribute('aria-label','Quick navigation');
+ nav.innerHTML=items.map(function(x){var href=base+x[2];var active=x[2]&&path.indexOf('/'+x[2])===0?' class="active"':'';return '<a href="'+href+'"'+active+'><span>'+x[0]+'</span>'+x[1]+'</a>';}).join('');
+ document.body.appendChild(nav);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
