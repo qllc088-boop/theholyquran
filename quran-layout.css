@@ -35,3 +35,9 @@ header nav a:hover{background:#eef5f0;color:var(--ql-green)!important}
 [data-theme="dark"] .ql-popular button,[data-theme="dark"] .ql-viewtoggle button{background:#14201a}
 @media(max-width:900px){.ql-surah-grid{grid-template-columns:repeat(2,1fr)}header nav{overflow-x:auto;flex-wrap:nowrap!important}}
 @media(max-width:640px){body{padding-bottom:84px}[aria-label="Quran Majeed reader"]{padding:10px 10px 4px}.ql-hero{padding:24px 14px 20px!important;border-radius:16px!important}.ql-hero h2{font-size:26px!important}.ql-searchwrap{padding:8px;border-radius:14px}.ql-searchwrap input{height:52px!important;font-size:16px!important}.ql-toolbar{top:58px;border-radius:18px;padding:8px;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.ql-toolbar button{flex:0 0 auto}.ql-surah-grid{grid-template-columns:1fr;gap:10px}.ql-surah-card{padding:15px!important}.ql-verse{padding:18px 14px;border-radius:12px}.ql-popular{justify-content:flex-start}.ql-cookie{left:10px!important;right:10px!important;bottom:86px!important;width:auto!important}.ql-hani{bottom:150px!important;right:10px!important;transform:scale(.92);transform-origin:bottom right}header nav a{font-size:14px!important;padding:7px 8px!important}}
+
+.ql-searchwrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ql-searchwrap input{flex:1 1 420px;min-width:0}
+.ql-searchwrap .ql-popular{order:3;flex:1 1 100%;margin:2px auto 4px}
+.ql-searchwrap .ql-toolbar{order:4;flex:1 1 100%;margin:4px auto 2px!important}
+@media(max-width:640px){.ql-searchwrap input{flex-basis:200px}.ql-searchwrap .ql-toolbar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}}
