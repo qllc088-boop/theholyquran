@@ -48,9 +48,9 @@ jobs:
                           s = s.replace('</head>', '<meta name="keywords" content="' + KW + '"></head>', 1)
                       if 'scrollRestoration' not in s and '<head' in s:
                           s = re.sub(r'(<head[^>]*>)', r'\1' + GUARD, s, count=1)
-                      s = s.replace('/hani.js"', '/hani.js?v=14"').replace("/hani.js'", "/hani.js?v=14'")
+                      s = s.replace('/hani.js"', '/hani.js?v=15"').replace("/hani.js'", "/hani.js?v=15'")
                       if 'hani.js' not in s and '</body>' in s:
-                          s = s.replace('</body>', '<script src="/hani.js?v=14" defer></script></body>', 1)
+                          s = s.replace('</body>', '<script src="/hani.js?v=15" defer></script></body>', 1)
                       if 'apple-mobile-web-app-capable' not in s and '</head>' in s:
                           s = s.replace('</head>', '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rahma"><meta name="theme-color" content="#064e3b"></head>', 1)
                   if p.endswith(os.path.join('_site','index.html')):
@@ -60,7 +60,7 @@ jobs:
                   if 'quran-audio' in p and f == 'index.html':
                       s = re.sub(r'<title>[^<]*</title>', '<title>Quran Audio Arabic Urdu English Translation MP3 | Rahma</title>', s, count=1)
                   if f == 'sw.js':
-                      s = re.sub(r"rahma-v[0-9]+[a-z0-9-]*", 'rahma-v14-pages', s)
+                      s = re.sub(r"rahma-v[0-9]+[a-z0-9-]*", 'rahma-v15-pages', s)
                       if '/namaz-method/' not in s:
                           s = s.replace("'/quran-audio/'", "'/quran-audio/','/namaz-method/'")
                   if f == 'manifest.webmanifest':
