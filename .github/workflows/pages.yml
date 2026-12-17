@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - name: Syntax check JS   
-              run: node --check hani.js && node --check sw.js && node --check home.js && node --check app-tools.js && node --check theme.js && node --check pwa.js      - name: Build site (Rahma rename, SEO keywords, refresh guard)
+        run: node --check hani.js && node --check sw.js && node --check home.js && node --check app-tools.js && node --check theme.js && node --check pwa.js
       - name: Build site                  
         run: |
           python3 - << 'PY'
