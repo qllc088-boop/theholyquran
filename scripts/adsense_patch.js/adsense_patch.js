@@ -81,3 +81,32 @@ for (const rel of ['privacy-policy/index.html', 'cookie-policy/index.html']) {
 }
 
 console.log('AdSense patch done. pubId=' + (ADSENSE_PUB_ID || '(empty, not submitted)') + ' htmlPatched=' + patched);
+
+// Sitemap completion: seo_patch uses a fixed URL list, so daily articles were missing.
+// Add every articles/*/index.html and top-level */index.html not already in sitemap.xml.
+try {
+  const smPath = path.join(ROOT, 'sitemap.xml');
+  if (fs.existsSync(smPath)) {
+    let sm = fs.readFileSync(smPath, 'utf8');
+    const today = new Date().toISOString().slice(0, 10);
+    const addUrl = (urlPath, priority) => {
+      const loc = 'https://www.theholyquran.site' + urlPath;
+      if (sm.includes('<loc>' + loc + '</loc>')) return;
+      const entry = '<url><loc>' + loc + '</loc><lastmod>' + today + '</lastmod>' +
+        '<changefreq>weekly</changefreq><priority>' + priority + '</priority></url>';
+      sm = sm.replace('</urlset>', entry + '</urlset>');
+      console.log('Sitemap added ' + loc);
+    };
+    const articlesDir = path.join(ROOT, 'articles');
+    if (fs.existsSync(articlesDir)) {
+      for (const slug of fs.readdirSync(articlesDir)) {
+        if (fs.existsSync(path.join(articlesDir, slug, 'index.html'))) addUrl('/articles/' + slug + '/', '0.7');
+      }
+    }
+    for (const name of fs.readdirSync(ROOT)) {
+      const p = path.join(ROOT, name);
+      if (fs.statSync(p).isDirectory() && fs.existsSync(path.join(p, 'index.html'))) addUrl('/' + name + '/', '0.7');
+    }
+    fs.writeFileSync(smPath, sm);
+  }
+} catch (e) { console.log('Sitemap completion skipped: ' + e.message); }
