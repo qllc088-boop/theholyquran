@@ -373,3 +373,6 @@ setInterval(fit,350);
 
 /* Rahma m17: hero back button in flow, Quran Majeed title clear below it */
 (function(){'use strict';var css='@media(max-width:640px){.quran-hero{padding:18px!important}.quran-hero .q-back{position:static!important;transform:none!important;display:inline-block!important;margin:0 auto 12px!important}.quran-hero .q-ar-title{margin-top:14px!important;line-height:1.55!important}}';function add(){if(document.getElementById('rahma-m17'))return;var s=document.createElement('style');s.id='rahma-m17';s.textContent=css;(document.head||document.documentElement).appendChild(s)}add();setInterval(add,500)})();
+
+/* Rahma m18: m12 hero button/title no overlap */
+(function(){'use strict';var css='@media(max-width:640px){.m12-hero,.quran-hero{padding:18px!important}.m12-baaki,.quran-hero .q-back{position:static!important;transform:none!important;display:inline-block!important;margin:0 auto 14px!important}.m12-ar,.quran-hero .q-ar-title{margin-top:16px!important;line-height:1.55!important}}';function add(){if(document.getElementById('rahma-m18'))return;var s=document.createElement('style');s.id='rahma-m18';s.textContent=css;(document.head||document.documentElement).appendChild(s)}add();setInterval(add,500)})();
