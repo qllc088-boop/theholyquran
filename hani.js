@@ -469,3 +469,84 @@ function placeThemeBtn(){var b=document.getElementById('themeBtn');if(!b)return;
 var tries=0;var timer=setInterval(function(){placeThemeBtn();if(++tries>20)clearInterval(timer);},500);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',placeThemeBtn);else placeThemeBtn();
 })();
+
+/* v24: language change (Roman/English/Urdu), overlap + video fixes, SEO tags. */
+(function(){
+var DICT={
+ en:{'Quran Parhein':'Read Quran','Namaz':'Prayer','Tasbeeh':'Tasbeeh','Dua':'Dua','Zakat':'Zakat','Hadith':'Hadith','Ramadan':'Ramadan','Hajj & Umrah':'Hajj & Umrah','Islamic Calendar':'Islamic Calendar','Rozana Ayat':'Daily Ayat','About Us':'About Us','Contact':'Contact','Privacy Policy':'Privacy Policy','Terms':'Terms','Home':'Home','Light':'Light','Dark':'Dark','Install App':'Install App','Quick Access':'Quick Access','Quran Parhna Shuru Karein':'Start Reading Quran','Aaj ki Ayat':'Ayat of the Day','Roz sirf 10 minute parho':'Read only 10 minutes daily','Dunya bhar se':'From around the world','Aap ka Sadqah':'Your Sadaqah','Aaj ke Auqaat':'Today Prayer Times','Qibla ki Simt':'Qibla Direction','Online Tasbeeh':'Online Tasbeeh','Tasbeeh Counter':'Tasbeeh Counter','Zakat Calculator':'Zakat Calculator','Duas':'Duas','99 Naam':'99 Names','Hifz Tracker':'Hifz Tracker','Surah List':'Surah List','Para List':'Juz List','Quran Sunain':'Listen Quran','Search karein':'Search','Talaash':'Search','Agla':'Next','Pichla':'Previous','Band Karein':'Close','Menu':'Menu','Read Quran Online Urdu English Translation & Audio':'Read Quran Online with Urdu & English Translation & Audio'},
+ ur:{'Quran Parhein':'قرآن پڑھیں','Namaz':'نماز','Tasbeeh':'تسبیح','Dua':'دعا','Zakat':'زکوٰۃ','Hadith':'حدیث','Ramadan':'رمضان','Hajj & Umrah':'حج و عمرہ','Islamic Calendar':'اسلامی کیلنڈر','Rozana Ayat':'روزانہ آیت','About Us':'ہمارے بارے میں','Contact':'رابطہ','Privacy Policy':'پرائیویسی پالیسی','Terms':'شرائط','Home':'ہوم','Light':'روشن','Dark':'تاریک','Install App':'ایپ انسٹال کریں','Quick Access':'فوری رسائی','Quran Parhna Shuru Karein':'قرآن پڑھنا شروع کریں','Aaj ki Ayat':'آج کی آیت','Aaj ke Auqaat':'آج کے اوقات','Qibla ki Simt':'قبلہ کی سمت','Online Tasbeeh':'آن لائن تسبیح','Tasbeeh Counter':'تسبیح کاؤنٹر','Zakat Calculator':'زکوٰۃ کیلکولیٹر','Duas':'دعائیں','99 Naam':'99 نام','Surah List':'سورتوں کی فہرست','Para List':'پاروں کی فہرست','Quran Sunain':'قرآن سنیں','Agla':'اگلا','Pichla':'پچھلا','Band Karein':'بند کریں','Menu':'مینیو'}
+};
+var orig=new WeakMap(),applying=false;
+function lang(){try{return localStorage.getItem('rahma-lang')||'roman';}catch(e){return 'roman';}}
+function translate(){
+ if(applying||!document.body)return;applying=true;
+ var l=lang();document.documentElement.lang=(l==='ur'?'ur':l==='en'?'en':'ur-Latn');
+ document.documentElement.dir=(l==='ur'?'rtl':'ltr');
+ var map=DICT[l]||{};
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){
+  var p=n.parentElement;if(!p||/SCRIPT|STYLE|TEXTAREA/.test(p.tagName))return;
+  if(!orig.has(n))orig.set(n,n.nodeValue);
+  var raw=orig.get(n),key=raw.trim();
+  if(!key)return;
+  n.nodeValue=(l==='roman'||!map[key])?raw:raw.replace(key,map[key]);
+ });
+ applying=false;
+}
+function css(){
+ if(document.getElementById('rahma-v24'))return;
+ var s=document.createElement('style');s.id='rahma-v24';
+ s.textContent='html,body{overflow-x:hidden!important}body{padding-bottom:112px!important;box-sizing:border-box}header,nav,.topbar{flex-wrap:wrap!important;row-gap:6px!important}#rahmaLang{flex:0 0 auto;max-width:104px;min-height:38px;border-radius:999px;padding:6px 8px;font:600 13px system-ui,sans-serif;cursor:pointer}video,iframe[src*="youtube"],iframe[src*="vimeo"]{display:block;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:14px}.video-wrap,.video-container,[class*="video"]{max-width:100%!important;overflow:hidden}img{max-width:100%}[class*="cookie" i],[id*="cookie" i]{max-width:calc(100vw - 24px)!important;box-sizing:border-box!important;left:12px!important;right:auto!important;bottom:calc(var(--m12-nav,72px) + 12px)!important;z-index:2147483000!important}.hani-fab{transform:scale(.92);transform-origin:bottom right}@media(max-width:640px){#rahmaLang{max-width:88px;font-size:12px;padding:6px 4px}.hani-fab{right:8px!important}}';
+ document.head.appendChild(s);
+}
+function selector(){
+ if(document.getElementById('rahmaLang'))return;
+ var sel=document.createElement('select');sel.id='rahmaLang';
+ sel.setAttribute('aria-label','Language / Zuban / زبان');
+ sel.innerHTML='<option value="roman">Roman</option><option value="en">English</option><option value="ur">اردو</option>';
+ sel.value=lang();
+ sel.onchange=function(){try{localStorage.setItem('rahma-lang',sel.value);}catch(e){}translate();};
+ var theme=document.getElementById('themeBtn');
+ if(theme&&theme.parentNode){theme.parentNode.insertBefore(sel,theme);}
+ else{sel.style.cssText='position:fixed;top:12px;left:12px;z-index:2147483647';document.body.appendChild(sel);}
+}
+function fixOffline(){
+ var els=document.querySelectorAll('body *');
+ for(var i=0;i<els.length;i++){
+  var el=els[i];
+  if(el.children.length===0&&/You are offline/i.test(el.textContent||'')){
+   var box=el.closest('div,section,aside')||el;if((box.textContent||'').trim().length>140)box=el;
+   if(navigator.onLine){box.style.setProperty('display','none','important');}
+   else{box.style.setProperty('position','static','important');box.style.setProperty('width','100%','important');box.style.setProperty('box-sizing','border-box','important');box.style.setProperty('text-align','center','important');}
+  }
+ }
+}
+function fixFab(){
+ var fab=document.querySelector('.hani-fab');if(!fab)return;
+ var extra=0,els=document.querySelectorAll('body *');
+ for(var i=0;i<els.length;i++){
+  var t=(els[i].textContent||'');
+  if(els[i].children.length<8&&/Accept|Decline/.test(t)&&/cookies/i.test(t)){
+   var r=els[i].getBoundingClientRect();
+   if(r.height>40&&r.height<320)extra=Math.max(extra,r.height+16);
+  }
+ }
+ fab.style.setProperty('bottom','calc(var(--m12-nav,72px) + 12px + '+extra+'px)','important');
+}
+function seo(){
+ function meta(name,content){var m=document.querySelector('meta[name="'+name+'"]');if(!m){m=document.createElement('meta');m.name=name;document.head.appendChild(m);}m.content=content;}
+ meta('keywords','read quran online, quran urdu translation, quran english translation, quran audio, surah yasin, ayatul kursi, namaz timings, qibla direction, online tasbeeh, zakat calculator, daily ayat, dua, hadith, ramadan, hajj umrah guide');
+ meta('robots','index,follow,max-image-preview:large,max-snippet:-1');
+ if(!document.querySelector('link[rel="canonical"]')){var c=document.createElement('link');c.rel='canonical';c.href='https://www.theholyquran.site/';document.head.appendChild(c);}
+ [['en','https://www.theholyquran.site/'],['ur','https://www.theholyquran.site/'],['x-default','https://www.theholyquran.site/']].forEach(function(p){if(!document.querySelector('link[hreflang="'+p[0]+'"]')){var a=document.createElement('link');a.rel='alternate';a.hreflang=p[0];a.href=p[1];document.head.appendChild(a);}});
+}
+function run(){css();selector();fixOffline();fixFab();seo();translate();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+window.addEventListener('online',fixOffline);
+window.addEventListener('offline',fixOffline);
+window.addEventListener('hashchange',function(){setTimeout(run,350);});
+setInterval(function(){fixOffline();fixFab();if(!document.getElementById('rahmaLang'))selector();},1500);
+var mo=new MutationObserver(function(){if(!applying)setTimeout(translate,250);});
+if(document.body)mo.observe(document.body,{childList:true,subtree:true});
+})();
