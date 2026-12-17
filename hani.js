@@ -376,3 +376,88 @@ setInterval(fit,350);
 
 /* Rahma m18: m12 hero button/title no overlap */
 (function(){'use strict';var css='@media(max-width:640px){.m12-hero,.quran-hero{padding:18px!important}.m12-baaki,.quran-hero .q-back{position:static!important;transform:none!important;display:inline-block!important;margin:0 auto 14px!important}.m12-ar,.quran-hero .q-ar-title{margin-top:16px!important;line-height:1.55!important}}';function add(){if(document.getElementById('rahma-m18'))return;var s=document.createElement('style');s.id='rahma-m18';s.textContent=css;(document.head||document.documentElement).appendChild(s)}add();setInterval(add,500)})();
+
+
+/* Hani full-website training + greeting rules.
+   Rule: 'Wa alaikum assalam' sirf salaam par. Hi/Hello par normal Hi jawab. */
+(function(){
+if(window.__haniTrained)return;window.__haniTrained=1;
+var SITE='https://www.theholyquran.site';
+var PAGES=[
+[['quran','koran','surah','juz','tilawat','recitation'],'Read Quran — Full Quran Reader','/read-quran/','Poora Quran: 114 Surahs, 30 Juz, search, Arabic, Urdu aur English tarjuma, audio. Neeche wala Quran button bhi yahi kholta hai.'],
+[['namaz time','prayer time','salah time','fajr','maghrib time','isha time','namaz ka waqt'],'Namaz Times','/namaz-times/','Sheher ke hisaab se Fajr, Dhuhr, Asr, Maghrib, Isha ke auqaat.'],
+[['qibla','kaba direction','kaaba'],'Qibla Direction','/qibla-direction/','Apni location se Kaaba ki simt maloom karein.'],
+[['dua','duas','duayen','supplication'],'Islamic Duas','/dua/','Rozana ki masnoon duayen Arabic, Roman aur tarjume ke saath.'],
+[['tasbeeh','tasbih','zikr counter','dhikr'],'Digital Tasbeeh','/tasbeeh/','SubhanAllah, Alhamdulillah, Allahu Akbar ginne ke liye digital counter.'],
+[['daily ayat','ayat of the day','aaj ki ayat'],'Daily Ayat','/daily-ayat/','Har roz ek ayat tarjume ke saath.'],
+[['hadith','hadees'],'Hadith','/hadith/','Sahih ahadith parhain.'],
+[['99 names','allah ke naam','asma ul husna','names of allah'],'99 Names of Allah','/99-names-of-allah/','Allah Taala ke 99 naam maani ke saath.'],
+[['calendar','hijri','islamic date','chand'],'Islamic Calendar','/islamic-calendar/','Hijri tareekh aur Islamic mahine.'],
+[['ramadan','roza','sehri','iftar'],'Ramadan','/ramadan/','Ramadan guide, roza, sehri aur iftar ki maloomat.'],
+[['audio','sunna','listen quran','qari'],'Quran Audio','/quran-audio/','Quran ki tilawat audio mein sunain.'],
+[['bookmark','save ayat','saved'],'Bookmarks','/bookmarks/','Save ki hui ayatein aur pages yahan milte hain.'],
+[['search quran','ayat search','lafz search'],'Search Quran','/search/','Quran mein lafz ya ayat search karein.'],
+[['tafseer','tafsir'],'Tafseer','/tafseer/','Ayat ki tafseer parhain.'],
+[['translation','tarjuma','urdu translation'],'Quran Translation','/translation/','Quran ka Urdu aur English tarjuma.'],
+[['zakat','zakaat'],'Zakat Calculator','/zakat/','Apni zakat ka hisaab lagayen.'],
+[['reminder','yaad dehani'],'Reminders','/reminders/','Namaz aur zikr ke reminders set karein.'],
+[['widget'],'Today Widget','/widget/','Aaj ki ayat aur namaz widget.'],
+[['donate','donation','sadaqah','sadqa','charity'],'Donate','/donate/','Rahma ke kaam mein sadaqah aur donation dein.'],
+[['namaz ka tarika','namaz method','salah method','namaz parhna'],'Namaz Ka Tarika','/namaz-method/','Namaz parhne ka mukammal tarika step by step.'],
+[['wudu','wazu','ablution'],'Wudu Ka Tarika','/wudu-ka-tarika/','Wudu karne ka sahi tarika.'],
+[['article','mazmoon','blog'],'Articles','/articles/','Islami mazameen: sabr, shukr, tawakkul, parents, rizq aur bohat kuch.'],
+[['surah yaseen','yaseen','yasin'],'Surah Yaseen','/surah-yaseen/','Surah Yaseen (36) Arabic, Urdu tarjuma aur audio.'],
+[['surah kahf','kahf','jumma surah'],'Surah Al-Kahf','/surah-kahf/','Surah Al-Kahf (18), Jumma ko parhna masnoon hai.'],
+[['surah mulk','mulk'],'Surah Al-Mulk','/surah-mulk/','Surah Al-Mulk (67), raat ko parhna masnoon hai.'],
+[['surah rahman','rahman'],'Surah Ar-Rahman','/surah-rahman/','Surah Ar-Rahman (55) tarjume ke saath.'],
+[['ayat ul kursi','ayatul kursi','kursi'],'Ayat ul Kursi','/ayat-ul-kursi/','Ayat ul Kursi (2:255) fazeelat aur tarjuma.'],
+[['privacy'],'Privacy Policy','/privacy-policy/','Website ki privacy policy.'],
+[['terms'],'Terms of Use','/terms-of-use/','Website istemal ki sharaait.'],
+[['disclaimer'],'Disclaimer','/disclaimer/','Disclaimer page.']
+];
+function norm(q){return String(q||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF ]/g,' ').replace(/\s+/g,' ').trim();}
+function localAnswer(raw){
+ var q=norm(raw);if(!q)return null;
+ if(q.indexOf('assalam')>=0||q.indexOf('asalam')>=0||/(^| )(salam|salaam)( |$)/.test(q)||q.indexOf('السلام')>=0)
+  return 'Wa alaikum assalam wa rahmatullahi wa barakatuh! Main Hani hoon. Quran parhna hai, namaz times, dua, tasbeeh ya kisi Surah ke baare mein poochna hai to batayein.';
+ if(/^(hi|hii+|hello|hey|hola|good morning|good afternoon|good evening)( there| hani)?$/.test(q))
+  return 'Hi! Main Hani hoon, theholyquran.site ki assistant. Main poori website jaanti hoon: Quran reader, Namaz Times, Qibla, Dua, Tasbeeh, Hadith, Zakat aur sab pages. Aap kya parhna ya dhoondna chahte hain?';
+ if(/^(shukriya|thanks|thank you|jazak)/.test(q))return 'Bohat shukriya! Allah aap ko jaza-e-khair de. Aur koi madad chahiye to pooch lein.';
+ if(/^(bye|allah hafiz|khuda hafiz)/.test(q))return 'Allah Hafiz! Apna khayal rakhein, Quran se rishta mazboot rakhein.';
+ if(q.indexOf('dark mode')>=0||q.indexOf('light mode')>=0||q.indexOf('theme')>=0)
+  return 'Website light mode mein khulti hai. Dark mode ke liye page ke upar (top) 🌙 Dark button dabayein; wapas light ke liye ☀️ Light button.';
+ if((q.indexOf('website')>=0||q.indexOf('site')>=0)&&(q.indexOf('page')>=0||q.indexOf('feature')>=0||q.indexOf('sab')>=0||q.indexOf('all')>=0||q.indexOf('kya')>=0||q.indexOf('menu')>=0))
+  return 'theholyquran.site par ye sab hai:\n'+PAGES.map(function(p){return '• '+p[1]+': '+SITE+p[2];}).join('\n');
+ if(q.indexOf('hani')>=0&&(q.indexOf('kaun')>=0||q.indexOf('who')>=0||q.indexOf('tum')>=0||q.indexOf('aap')>=0))
+  return 'Main Hani hoon, Rahma / theholyquran.site ki assistant. Mujhe poori website ki training hai: Quran (114 Surahs, 30 Juz), Namaz Times, Qibla, Dua, Tasbeeh, Daily Ayat, Hadith, 99 Names, Calendar, Ramadan, Audio, Bookmarks, Search, Tafseer, Translation, Zakat, Reminders, Articles aur Donate. Jo chahiye poochein, main sahi page ka link dungi.';
+ var navWords=['page','link','kahan','where','open','kholo','khol','dikhao','show','website','site','button','jana','jao','parhna','parhain','read','calculator','direction','times'];
+ var wantsNav=navWords.some(function(w){return q.indexOf(w)>=0;})||q.split(' ').length<=3;
+ if(!wantsNav)return null;
+ var best=null,bestScore=0;
+ PAGES.forEach(function(p){p[0].forEach(function(k){if(q.indexOf(k)>=0&&k.length>bestScore){best=p;bestScore=k.length;}});});
+ if(best)return best[1]+' — '+best[3]+'\n'+SITE+best[2];
+ return null;
+}
+function addMsg(text,who){
+ var box=document.getElementById('haniMsgs');if(!box)return;
+ var d=document.createElement('div');
+ d.style.cssText='margin:8px 0;padding:11px 13px;border-radius:16px;white-space:pre-wrap;line-height:1.55;'+(who==='user'?'margin-left:36px;background:#0f766e;color:#fff':'margin-right:24px;background:rgba(15,118,110,.12)');
+ d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+function handle(q){
+ var a=localAnswer(q);if(!a)return false;
+ addMsg(q,'user');addMsg(a,'bot');return true;
+}
+document.addEventListener('submit',function(e){
+ if(!e.target||e.target.id!=='haniForm')return;
+ var input=document.getElementById('haniInput');var q=input?input.value.trim():'';
+ if(q&&handle(q)){e.preventDefault();e.stopPropagation();if(input)input.value='';}
+},true);
+document.addEventListener('click',function(e){
+ var chip=e.target&&e.target.closest?e.target.closest('.hani-chip'):null;
+ if(chip&&chip.dataset.q&&handle(chip.dataset.q)){e.preventDefault();e.stopPropagation();}
+},true);
+var origAsk=window.haniAsk;
+window.haniAsk=function(q){if(handle(q))return;if(origAsk)return origAsk(q);};
+window.haniLocalAnswer=localAnswer;
+})();
