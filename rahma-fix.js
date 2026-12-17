@@ -35,7 +35,7 @@ function cleanNewHomepage(){
   document.querySelectorAll('button,a').forEach(function(el){
     var txt=(el.textContent||'').trim();
     if(el.id==='themeBtn')return;
-    if(txt.indexOf('Light')>-1||txt.indexOf('Dark')>-1||txt.indexOf('Prayer Method')>-1)el.remove();
+    if(txt.length<25&&(txt.indexOf('Light')>-1||txt.indexOf('Dark')>-1||txt.indexOf('Prayer Method')>-1))el.remove();
   });
 }
 function run(){try{fixText(document.body);removeDonate(document.body);cleanNewHomepage();}catch(e){}}
@@ -43,6 +43,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 var queued=false;
 new MutationObserver(function(){
   if(queued)return;queued=true;
-  setTimeout(function(){queued=false;run();},400);
+  setTimeout(function(){queued=false;run();},50);
 }).observe(document.documentElement,{childList:true,subtree:true});
 })();
