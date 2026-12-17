@@ -244,7 +244,7 @@ function fixHero(){
  var ar=null;$all('h1,h2,h3,div,p,span').forEach(function(el){var t=txt(el).replace(/[\u064B-\u065F\u0670]/g,'');if(t.length<34&&t.indexOf('قرآن')>-1&&t.indexOf('المجيد')>-1&&(!ar||t.length<txt(ar).length))ar=el});
  if(ar){ar.classList.add('m12-ar');var sec=ar.closest?ar.closest('section'):null;var host=sec||(ar.parentElement&&ar.parentElement.parentElement)||ar.parentElement;if(host)host.classList.add('m12-hero');
   if(!$('.m12-what')){var what=document.createElement('div');what.className='m12-what';what.innerHTML='<b>Free Quran Website \u00b7 No Sign-Up</b><span>Rahma par Quran parhein \u2014 Urdu + English tarjuma, audio tilawat, namaz times, duas aur hadith, sab ek jagah.</span>';ar.parentNode.insertBefore(what,ar)}}
- var labels=['114 Suratein','Urdu Tarjuma','English Translation','Roman Transliteration','Audio Tilawat'];var found={};
+ if(!$('.m12-what')){var hd=findSmall('h1,h2,h3',/Quran Majeed.*Allah ki Kitaab/,60);if(hd){var w2=document.createElement('div');w2.className='m12-what';w2.innerHTML='<b>Free Quran Website \u00b7 No Sign-Up</b><span>Rahma par Quran parhein \u2014 Urdu + English tarjuma, audio tilawat, namaz times, duas aur hadith, sab ek jagah.</span>';hd.parentNode.insertBefore(w2,hd)}}var labels=['114 Suratein','Urdu Tarjuma','English Translation','Roman Transliteration','Audio Tilawat'];var found={};
  $all('a,button,span,div,li').forEach(function(el){var t=txt(el);labels.forEach(function(l){if(t.replace(/\s+/g,'')===l.replace(/\s+/g,'')){if(!found[l]||el.getElementsByTagName('*').length<found[l].getElementsByTagName('*').length)found[l]=el}})});
  labels.forEach(function(l){var el=found[l];if(el){el.classList.add('m12-chip');if(el.parentElement)el.parentElement.classList.add('m12-chips')}});
 }
