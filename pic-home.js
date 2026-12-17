@@ -26,7 +26,7 @@ var css='body{background:#fff7e8!important;color:#173b2c!important;font-family:I
 +'.pic-verse p{margin:0;color:#eafff5;line-height:1.55}.pic-verse b{color:#ffe1a8}'
 +'.pic-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}.pic-head h2{margin:0;font-size:24px}.pic-head a{color:#e75480;font-weight:900;text-decoration:none}'
 +'.pic-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}'
-+'.pic-card{background:#fff;border:1px solid #f0dfc2;border-radius:22px;padding:16px;text-align:left;cursor:pointer;box-shadow:0 7px 20px rgba(120,90,40,.06);color:#173b2c;min-height:118px}'
++'.pic-card{display:block;text-decoration:none;background:#fff;border:1px solid #f0dfc2;border-radius:22px;padding:16px;text-align:left;cursor:pointer;box-shadow:0 7px 20px rgba(120,90,40,.06);color:#173b2c;min-height:118px}'
 +'.pic-num{width:34px;height:34px;border-radius:12px;background:#fff1d6;color:#0b6b4f;display:grid;place-items:center;font-weight:900;margin-bottom:11px}'
 +'.pic-card h3{margin:0 0 4px;font-size:17px}.pic-card p{margin:0;color:#8a795f;font-size:12.5px;line-height:1.45}.pic-card .arname{float:right;font-size:21px;color:#0b6b4f}'
 +'#picNav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(560px,calc(100% - 20px));background:rgba(255,255,255,.97);border:1px solid #f0dfc2;border-radius:26px;box-shadow:0 16px 38px rgba(90,65,25,.18);display:grid;grid-template-columns:repeat(6,1fr);padding:9px 6px;z-index:9999;box-sizing:border-box}'
@@ -62,7 +62,7 @@ function build(){
  fillCards();
  document.getElementById('picSearch').addEventListener('input',function(e){var q=e.target.value.toLowerCase();document.querySelectorAll('.pic-card').forEach(function(c){c.style.display=c.textContent.toLowerCase().indexOf(q)>-1?'':'none';});});
 }
-function fillCards(){
+function loadCards(){fetch('https://api.alquran.cloud/v1/surah').then(function(r){return r.json();}).then(function(j){var grid=document.getElementById('picGrid');if(!grid)return;grid.innerHTML='';j.data.forEach(function(s){var a=document.createElement('a');a.className='pic-card';a.href='/read-quran/';a.innerHTML='<span class="arname">'+s.name+'</span><span class="pic-num">'+s.number+'</span><h3>'+s.englishName+'</h3><p>'+s.englishNameTranslation+' • '+s.revelationType+' • '+s.numberOfAyahs+' verses</p>';grid.appendChild(a);});}).catch(function(){fillCards();});} function fillCards(){
  var tries=0;
  var iv=setInterval(function(){
   tries++;document.querySelectorAll('button').forEach(function(b){if(b.textContent.trim()==='Ask Hani')b.style.setProperty('display','none','important');});
