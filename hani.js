@@ -191,7 +191,7 @@ function $all(s,r){return Array.prototype.slice.call((r||document).querySelector
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function txt(el){return ((el&&el.textContent)||'').trim().replace(/\s+/g,' ')}
 var CSS=
-':root{--m12-cookie:0px;--m12-nav:64px}.m12-what{max-width:38ch;margin:0 auto 10px;text-align:center;color:#fff;position:relative;z-index:2}.m12-what b{display:block;color:#f5c86b;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}.m12-what span{display:block;font-size:.98rem;line-height:1.5;font-weight:650}'+
+':root{--m12-cookie:0px;--m12-nav:64px}#haniPanel{flex-direction:column}#haniMsgs{flex:1 1 auto;min-height:0;overflow-y:auto}.m12-what{max-width:38ch;margin:0 auto 10px;text-align:center;color:#fff;position:relative;z-index:2}.m12-what b{display:block;color:#f5c86b;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}.m12-what span{display:block;font-size:.98rem;line-height:1.5;font-weight:650}'+
 'html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}body{overflow-x:clip}img,video,iframe{max-width:100%}'+
 '@media (max-width:760px){'+
 'html,body{max-width:100vw;overflow-x:clip!important}'+
@@ -241,7 +241,7 @@ function injectCss(){if($('#rahma-v12-css'))return;var st=document.createElement
 function findSmall(sel,re,maxLen){var best=null;$all(sel).forEach(function(el){var t=txt(el);if(t&&t.length<=(maxLen||90)&&re.test(t)){if(!best||el.getElementsByTagName('*').length<best.getElementsByTagName('*').length)best=el}});return best}
 function fixHero(){
  var baaki=findSmall('a,button',/Baaki Website Dekhein/i,60);if(baaki)baaki.classList.add('m12-baaki');
- var ar=null;$all('h1,h2,h3,div,p,span').forEach(function(el){var t=txt(el).replace(/[\u064B-\u065F\u0670]/g,'');if(t.length<34&&t.indexOf('قرآن')>-1&&t.indexOf('المجيد')>-1&&el.children.length===0)ar=el});
+ var ar=null;$all('h1,h2,h3,div,p,span').forEach(function(el){var t=txt(el).replace(/[\u064B-\u065F\u0670]/g,'');if(t.length<34&&t.indexOf('قرآن')>-1&&t.indexOf('المجيد')>-1&&(!ar||t.length<txt(ar).length))ar=el});
  if(ar){ar.classList.add('m12-ar');var sec=ar.closest?ar.closest('section'):null;var host=sec||(ar.parentElement&&ar.parentElement.parentElement)||ar.parentElement;if(host)host.classList.add('m12-hero');
   if(!$('.m12-what')){var what=document.createElement('div');what.className='m12-what';what.innerHTML='<b>Free Quran Website \u00b7 No Sign-Up</b><span>Rahma par Quran parhein \u2014 Urdu + English tarjuma, audio tilawat, namaz times, duas aur hadith, sab ek jagah.</span>';ar.parentNode.insertBefore(what,ar)}}
  var labels=['114 Suratein','Urdu Tarjuma','English Translation','Roman Transliteration','Audio Tilawat'];var found={};
