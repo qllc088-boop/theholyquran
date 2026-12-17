@@ -35,7 +35,7 @@ function cleanNewHomepage(){
   document.querySelectorAll('button,a').forEach(function(el){
     var txt=(el.textContent||'').trim();
     if(el.id==='themeBtn')return;
-    if(txt==='Light'||txt==='Dark'||txt==='Prayer Method')el.remove();
+    if(txt.indexOf('Light')>-1||txt.indexOf('Dark')>-1||txt.indexOf('Prayer Method')>-1)el.remove();
   });
 }
 function run(){try{fixText(document.body);removeDonate(document.body);cleanNewHomepage();}catch(e){}}
