@@ -344,5 +344,5 @@ window.haniSend=function(q){if(q){openPanel();ask(q)}else{var i=$('#haniInput');
 function init(){injectCss();fixHero();cookieOffset();fitPanel()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 setTimeout(init,700);setTimeout(init,2000);setTimeout(cookieOffset,3500);
-try{var mo=new MutationObserver(function(){cookieOffset();if(!$('.m12-what'))fixHero()});if(document.body)mo.observe(document.body,{childList:true})}catch(e){} }
+try{var mo=new MutationObserver(function(){cookieOffset();if(!$('.m12-what'))fixHero()});if(document.body)mo.observe(document.body,{childList:true})}catch(e){} )
 })();
