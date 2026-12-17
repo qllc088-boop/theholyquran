@@ -103,7 +103,7 @@ function answer(q){
  for(var i=0;i<KB.length;i++){if(KB[i][0].test(low)||KB[i][0].test(q))return Promise.resolve(KB[i][1]);}
  var n=surahNumber(q);
  if(n){
-  return Promise.all([fetchJSON('https://api.alquran.cloud/v1/surah/'+n+'/en.asad'),fetchJSON('https://api.alquran.cloud/v1/surah/'+n+'/ur.jalandhry')]).then(function(res){
+  return Promise.all([fetchJSON('https://api.alquran.cloud/v1/read-quran/'+n+'/en.asad'),fetchJSON('https://api.alquran.cloud/v1/read-quran/'+n+'/ur.jalandhry')]).then(function(res){
    var en=res[0].data,ur=res[1].data;
    return 'Surah '+en.englishName+' ('+en.englishNameTranslation+') is chapter '+n+', revealed in '+en.revelationType+', with '+en.numberOfAyahs+' ayahs.\n\nFirst ayah meaning: "'+en.ayahs[0].text+'"\n\nاردو ترجمہ (پہلی آیت): '+ur.ayahs[0].text+'\n\nRead/listen here: /read-quran/ and /quran-audio/ — choose Arabic only, Arabic+Urdu, or Arabic+English audio.';
   }).catch(function(){return 'Surah '+SURAH_NAMES[n-1]+' is chapter '+n+' of the Quran. Open Read Quran on this site to read it with Urdu and English translation, or Quran Audio to listen ayah by ayah.';});
@@ -152,14 +152,14 @@ function playSurah(n){
  var player=$('#player'),st=$('#status');if(!player)return;playingSurah=n;queue=[];qi=0;
  var name=SURAH_NAMES[n-1]||('Surah '+n);
  if(mode()==='ar'){
-  player.src='https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/'+n+'.mp3';
+  player.src='https://cdn.islamic.network/read-quran/audio-surah/128/ar.alafasy/'+n+'.mp3';
   if(st)st.textContent='Playing '+name+' — Arabic only';
   player.onended=null;player.play();return;
  }
  var trans=mode()==='ar-ur'?'ur.khan':'en.walk';
  var label=mode()==='ar-ur'?'Urdu':'English';
  if(st)st.textContent='Loading '+name+' — Arabic + '+label+' translation…';
- fetchJSON('https://api.alquran.cloud/v1/surah/'+n+'/editions/ar.alafasy,'+trans).then(function(res){
+ fetchJSON('https://api.alquran.cloud/v1/read-quran/'+n+'/editions/ar.alafasy,'+trans).then(function(res){
   var ar=res.data[0].ayahs,tr=res.data[1].ayahs;
   ar.forEach(function(a,i){queue.push({src:a.audio,label:name+' • Ayah '+(i+1)+'/'+ar.length+' • Arabic'});if(tr[i]&&tr[i].audio)queue.push({src:tr[i].audio,label:name+' • Ayah '+(i+1)+'/'+ar.length+' • '+label+' translation'});});
   playQueue();
@@ -241,10 +241,10 @@ function injectCss(){if($('#rahma-v12-css'))return;var st=document.createElement
 function findSmall(sel,re,maxLen){var best=null;$all(sel).forEach(function(el){var t=txt(el);if(t&&t.length<=(maxLen||90)&&re.test(t)){if(!best||el.getElementsByTagName('*').length<best.getElementsByTagName('*').length)best=el}});return best}
 function fixHero(){
  var baaki=findSmall('a,button',/Baaki Website Dekhein/i,60);if(baaki)baaki.classList.add('m12-baaki');
- var ar=null;$all('h1,h2,h3,div,p,span').forEach(function(el){if(txt(el)==='القرآن المجيد'&&el.children.length===0)ar=el});
+ var ar=null;$all('h1,h2,h3,div,p,span').forEach(function(el){var t=txt(el);if(t.length<34&&t.indexOf('قرآن')>-1&&t.indexOf('المجيد')>-1&&el.children.length===0)ar=el});
  if(ar){ar.classList.add('m12-ar');var sec=ar.closest?ar.closest('section'):null;var host=sec||(ar.parentElement&&ar.parentElement.parentElement)||ar.parentElement;if(host)host.classList.add('m12-hero');
   if(!$('.m12-what')){var what=document.createElement('div');what.className='m12-what';what.innerHTML='<b>Free Quran Website \u00b7 No Sign-Up</b><span>Rahma par Quran parhein \u2014 Urdu + English tarjuma, audio tilawat, namaz times, duas aur hadith, sab ek jagah.</span>';ar.parentNode.insertBefore(what,ar)}}
- var labels=['114 Surahs','Urdu Tarjuma','English Translation','Audio Tilawat','Roman Urdu'];var found={};
+ var labels=['114 Suratein','Urdu Tarjuma','English Translation','Roman Transliteration','Audio Tilawat'];var found={};
  $all('a,button,span,div,li').forEach(function(el){var t=txt(el);labels.forEach(function(l){if(t===l||(t.indexOf(l)===0&&t.length<l.length+4)){if(!found[l]||el.getElementsByTagName('*').length<found[l].getElementsByTagName('*').length)found[l]=el}})});
  labels.forEach(function(l){var el=found[l];if(el){el.classList.add('m12-chip');if(el.parentElement)el.parentElement.classList.add('m12-chips')}});
 }
@@ -262,39 +262,39 @@ function addMsg(t,who){var m=$('#haniMsgs');if(!m)return null;var d=document.cre
  d.style.cssText='white-space:pre-wrap;margin:0 0 10px;padding:11px 13px;border-radius:16px;max-width:92%;'+(who==='user'?'margin-left:auto;background:#0b6b4f;color:#fff;border-bottom-right-radius:5px':'margin-right:auto;background:rgba(11,107,79,.12);border-bottom-left-radius:5px');
  d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight;return d}
 function linkify(s){return esc(s).replace(/(^|\s)(\/[a-z0-9][a-z0-9\-\/]*)/gi,'$1<a href="$2">$2</a>')}
-var PAGES='Home /, Quran reader /quran/, Surah list /surah/, Juz /juz/, Ayah of the Day /ayah-of-the-day/, Audio /audio/, Search /search/, Bookmarks /bookmarks/, Last Read /last-read/, Namaz Times /namaz-times/, Duas /duas/, Adhkar /adhkar/, Wazaif /wazaif/, Hadith /hadith/, Seerah /seerah/, Prophets /prophets/, Articles /articles/, Blog /blog/, Zakat Calculator /zakat-calculator/, Tasbeeh /tasbeeh/, Ramadan /ramadan/, 99 Names /99-names-of-allah/, Kalimas /kalimas/, Namaz Tareeqa /namaz-tareeqa/, Wudu /wudu/, Donate /donate/, About /about/, Contact /contact/, Privacy /privacy/, Terms /terms/';
+var PAGES='Home /, Read Quran /read-quran/, Translation /translation/, Tafseer /tafseer/, Quran Audio /quran-audio/, Search /search/, Daily Ayat /daily-ayat/, Bookmarks /bookmarks/, Reminders /reminders/, Namaz Times /namaz-times/, Qibla /qibla-direction/, Namaz Method /namaz-method/, Dua /dua/, Hadith /hadith/, Articles /articles/, Zakat /zakat/, Tasbeeh /tasbeeh/, Ramadan /ramadan/, 99 Names /99-names-of-allah/, Islamic Calendar /islamic-calendar/, Donate /donate/, About /about-us/, Contact /contact-us/, Privacy /privacy-policy/, Terms /terms-of-use/, Offline /offline/';
 var KB=[
  [/^(hi|hello|salam|assalam|aoa|hey)\b/i,'Wa alaikum assalam! Main Hani hoon, Rahma ki assistant. Quran, surah, ayah, namaz times, duas, hadith, zakat ya is website ke kisi page ke baare mein poochiye. Masalan: Ayah 2:255 sunao, ya Namaz times Lahore.'],
  [/who are you|tum kaun|aap kaun|hani kaun|your name/i,'Main Hani hoon, Rahma (theholyquran.site) ki AI assistant. Main poori website par trained hoon: Quran reader, 114 surahs, Urdu/English/Roman tarjuma, audio, namaz times, duas, adhkar, hadith, seerah, zakat calculator, tasbeeh, Ramadan, bookmarks aur donate pages. Jo page chahiye, bas naam likh dein.'],
  [/what can you|kya kar sakti|madad|options/i,'Main yeh kar sakti hoon: 1) Kisi ayah ka tarjuma (masalan 2:255) 2) Namaz times kisi sheher ke 3) Mausam 4) Urdu-English translation 5) Website ke har page ka rasta: '+PAGES],
- [/ye website|yeh website|what is this website|website kya|rahma kya/i,'Rahma (theholyquran.site) ek free Quran website hai, no sign-up. Yahan Quran parhein Urdu + English tarjuma aur audio tilawat ke saath, namaz times dekhein, duas/adhkar/hadith parhein, zakat calculate karein aur tasbeeh karein. Shuru karein: /quran/ ya /surah/'],
+ [/ye website|yeh website|what is this website|website kya|rahma kya/i,'Rahma (theholyquran.site) ek free Quran website hai, no sign-up. Yahan Quran parhein Urdu + English tarjuma aur audio tilawat ke saath, namaz times dekhein, duas/dua/hadith parhein, zakat calculate karein aur tasbeeh karein. Shuru karein: /read-quran/ ya /read-quran/'],
  [/qibla/i,'Qibla aur namaz times ke liye: /namaz-times/'],
- [/zakat calcul|zakat kitni|zakat nikal/i,'Zakat calculate karein: /zakat-calculator/ sona, chandi, cash aur maal ki qeemat daalein, 2.5% zakat nikal ayegi. Zakat dene ke liye: /donate/'],
+ [/zakat calcul|zakat kitni|zakat nikal/i,'Zakat calculate karein: /zakat/ sona, chandi, cash aur maal ki qeemat daalein, 2.5% zakat nikal ayegi. Zakat dene ke liye: /donate/'],
  [/donate|sadaqah|donation|charity/i,'Donate / Sadaqah / Zakat: /donate/ wahan JazzCash, UPaisa aur bank details hain. Allah aapki madad qubool farmaye.'],
- [/bookmark|saved ayah/i,'Bookmarks: /bookmarks/ kisi ayah par bookmark dabayein, yahan save hogi. Aakhri parhi jagah: /last-read/'],
- [/last read|continue reading/i,'Jahan parhna chora tha wahan se continue karein: /last-read/'],
- [/tasbeeh|tasbih/i,'Digital Tasbeeh: /tasbeeh/ Adhkar: /adhkar/'],
- [/\bduas?\b/i,'Rozana duas: /duas/ subah/shaam, khana, safar, neend ki masnoon duas Urdu tarjume ke saath. Wazaif: /wazaif/'],
+ [/bookmark|saved ayah/i,'Bookmarks: /bookmarks/ kisi ayah par bookmark dabayein, yahan save hogi. Aakhri parhi jagah: /bookmarks/'],
+ [/last read|continue reading/i,'Jahan parhna chora tha wahan se continue karein: /bookmarks/'],
+ [/tasbeeh|tasbih/i,'Digital Tasbeeh: /tasbeeh/ Adhkar: /dua/'],
+ [/\bduas?\b/i,'Rozana duas: /dua/ subah/shaam, khana, safar, neend ki masnoon duas Urdu tarjume ke saath. Wazaif: /dua/'],
  [/hadith|hadees/i,'Hadith collection: /hadith/ Main hadith invent nahi karti; source ke saath page par parhein.'],
- [/seerah|seerat/i,'Seerat-un-Nabi: /seerah/ aur ambiya ki kahaniyan: /prophets/'],
+ [/seerah|seerat/i,'Seerat-un-Nabi: /articles/ aur ambiya ki kahaniyan: /articles/'],
  [/99 names|allah ke naam|asma/i,'Allah ke 99 Naam matlab ke saath: /99-names-of-allah/'],
- [/kalima/i,'6 Kalimas Urdu tarjume ke saath: /kalimas/'],
- [/wudu|wuzu|ghusl/i,'Wudu ka tareeqa: /wudu/ namaz ka tareeqa: /namaz-tareeqa/'],
- [/namaz tareeqa|namaz kaise|how to pray/i,'Namaz ka mukammal tareeqa: /namaz-tareeqa/ pehle wudu: /wudu/ times: /namaz-times/'],
+ [/kalima/i,'6 Kalimas Urdu tarjume ke saath: /articles/'],
+ [/wudu|wuzu|ghusl/i,'Wudu ka tareeqa: /namaz-method/ namaz ka tareeqa: /namaz-method/'],
+ [/namaz tareeqa|namaz kaise|how to pray/i,'Namaz ka mukammal tareeqa: /namaz-method/ pehle wudu: /namaz-method/ times: /namaz-times/'],
  [/ramadan|roza|sehri|iftar/i,'Ramadan: /ramadan/ rozay, sehri/iftar, Laylatul Qadr aur Ramadan duas.'],
- [/audio|tilawat|recitation/i,'Audio tilawat: /audio/ ya kisi surah page par play dabayein. Reader: /quran/'],
- [/\bjuz\b|\bpara\b/i,'30 Juz (Paray): /juz/'],
- [/ayah of the day|aaj ki ayat|daily ayah/i,'Aaj ki Ayah: /ayah-of-the-day/'],
+ [/audio|tilawat|recitation/i,'Audio tilawat: /quran-audio/ ya kisi surah page par play dabayein. Reader: /read-quran/'],
+ [/\bjuz\b|\bpara\b/i,'30 Juz (Paray): /read-quran/'],
+ [/ayah of the day|aaj ki ayat|daily ayah/i,'Aaj ki Ayah: /daily-ayat/'],
  [/install|app download|home screen/i,'Header mein Install button dabayein, ya browser menu se Add to Home Screen. Phir Rahma app ki tarah khulegi aur offline bhi chalegi.'],
  [/offline/i,'Rahma PWA hai: ek dafa khulne ke baad parhi hui surahs aur pages offline bhi milte hain.'],
  [/dark mode|night mode|theme/i,'Dark / light mode ke liye neeche left wala moon/sun button dabayein.'],
- [/contact|rabta/i,'Rabta: /contact/ email hello@rahmafoundation.org. About: /about/'],
- [/privacy|terms|cookie/i,'Privacy: /privacy/ Terms: /terms/ hum sirf zaroori cookies istemal karte hain.'],
- [/article|blog|mazmoon/i,'Islamic articles: /articles/ blog: /blog/'],
- [/surah list|114 surah|tamam surah|all surah/i,'Tamam 114 Surahs: /surah/ Reader: /quran/'],
- [/urdu tarjuma|urdu translation/i,'Urdu tarjuma har surah page par: /surah/ se surah chunein. Roman Urdu bhi available hai.'],
- [/english translation/i,'English translation har surah page par: /surah/'],
- [/roman urdu/i,'Roman Urdu tarjuma surah pages par: /surah/ se surah kholein aur Roman Urdu mode chunein.'],
+ [/contact|rabta/i,'Rabta: /contact-us/ email hello@rahmafoundation.org. About: /about-us/'],
+ [/privacy|terms|cookie/i,'Privacy: /privacy-policy/ Terms: /terms-of-use/ hum sirf zaroori cookies istemal karte hain.'],
+ [/article|blog|mazmoon/i,'Islamic articles: /articles/ blog: /articles/'],
+ [/surah list|114 surah|tamam surah|all surah/i,'Tamam 114 Surahs: /read-quran/ Reader: /read-quran/'],
+ [/urdu tarjuma|urdu translation/i,'Urdu tarjuma har surah page par: /read-quran/ se surah chunein. Roman Urdu bhi available hai.'],
+ [/english translation/i,'English translation har surah page par: /read-quran/'],
+ [/roman urdu/i,'Roman Urdu tarjuma surah pages par: /read-quran/ se surah kholein aur Roman Urdu mode chunein.'],
  [/all pages|sitemap|pages list|website map/i,'Poori website: '+PAGES]
 ];
 function fetchT(url,opts,ms){opts=opts||{};return new Promise(function(resolve,reject){var c=('AbortController' in window)?new AbortController():null;if(c)opts.signal=c.signal;var t=setTimeout(function(){if(c)c.abort();reject(new Error('timeout'))},ms||8000);fetch(url,opts).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('http '+r.status);resolve(r)}).catch(function(e){clearTimeout(t);reject(e)})})}
@@ -312,18 +312,18 @@ function tryAI(q){var p=encodeURIComponent(aiPrompt(q));var chain=[
  function(){return getJSON('https://api.quran.com/api/v4/search?q='+encodeURIComponent(q)+'&size=3',null,7000).then(function(j){var r=j&&j.search&&j.search.results;if(!r||!r.length)return '';return 'Quran mein mila: '+r.map(function(x){return x.verse_key+' - '+String(x.text||'').replace(/<[^>]+>/g,'')}).join('\n')+'\nPoora parhein: /search/'})}},
  function(){return getJSON('https://api.alquran.cloud/v1/search/'+encodeURIComponent(q)+'/all/en',null,7000).then(function(j){var m=j&&j.data&&j.data.matches;if(!m||!m.length)return '';return 'Quran mein mila: '+m.slice(0,3).map(function(x){return x.surah.englishName+' '+x.surah.number+':'+x.numberInSurah+' - '+x.text}).join('\n')})}
 ];var i=0;function next(){if(i>=chain.length)return Promise.resolve('');var fn=chain[i++];return fn().then(function(a){return a||next()}).catch(next)}return next()}
-function ayahAnswer(ref){return getJSON('https://api.alquran.cloud/v1/ayah/'+ref+'/editions/quran-uthmani,ur.jalandhry,en.asad',null,9000).then(function(j){var d=j&&j.data;if(!d||!d.length)throw new Error('none');var ar=d[0],ur=d[1],en=d[2];return ar.surah.englishName+' '+ref+'\n'+ar.text+(ur?'\nUrdu: '+ur.text:'')+(en?'\nEnglish: '+en.text:'')+'\nPoori surah: /surah/'})}
+function ayahAnswer(ref){return getJSON('https://api.alquran.cloud/v1/ayah/'+ref+'/editions/quran-uthmani,ur.jalandhry,en.asad',null,9000).then(function(j){var d=j&&j.data;if(!d||!d.length)throw new Error('none');var ar=d[0],ur=d[1],en=d[2];return ar.surah.englishName+' '+ref+'\n'+ar.text+(ur?'\nUrdu: '+ur.text:'')+(en?'\nEnglish: '+en.text:'')+'\nPoori surah: /read-quran/'})}
 function cityFrom(q){var cities=['Lahore','Karachi','Islamabad','Rawalpindi','Faisalabad','Multan','Peshawar','Quetta','Dubai','Abu Dhabi','Sharjah','Riyadh','Jeddah','Makkah','Madinah','London','New York','Toronto','Delhi','Mumbai','Dhaka','Kabul','Istanbul'];for(var i=0;i<cities.length;i++){if(new RegExp(cities[i],'i').test(q))return cities[i]}var m=q.match(/(?:in|mein|of)\s+([A-Za-z ]{3,30})$/i);return m?m[1].trim():''}
 function prayerAnswer(city){return getJSON('https://api.aladhan.com/v1/timingsByAddress?address='+encodeURIComponent(city)+'&method=1',null,9000).then(function(j){var t=j&&j.data&&j.data.timings;if(!t)throw new Error('none');return city+' namaz times: Fajr '+t.Fajr+', Sunrise '+t.Sunrise+', Dhuhr '+t.Dhuhr+', Asr '+t.Asr+', Maghrib '+t.Maghrib+', Isha '+t.Isha+'. Mazeed: /namaz-times/'})}
 function weatherAnswer(city){return getJSON('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(city),null,8000).then(function(j){var r=j&&j.results&&j.results[0];if(!r)throw new Error('none');return getJSON('https://api.open-meteo.com/v1/forecast?latitude='+r.latitude+'&longitude='+r.longitude+'&current=temperature_2m,relative_humidity_2m,wind_speed_10m',null,8000).then(function(w){var c=w.current;return r.name+' mausam: '+c.temperature_2m+'C, nami '+c.relative_humidity_2m+'%, hawa '+c.wind_speed_10m+' km/h.'})})}
 function translateAnswer(q){var toUrdu=/urdu mein|in urdu/i.test(q);var text=q.replace(/translate|tarjuma karo|urdu mein|english mein|in urdu|in english/gi,'').trim()||q;return getJSON('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+(toUrdu?'en|ur':'ur|en'),null,8000).then(function(j){var t=j&&j.responseData&&j.responseData.translatedText;if(!t)throw new Error('none');return t})}
 function answer(q){var low=q.toLowerCase();
  if(/\bapis?\b|fallback|kaunsi ai|which ai/.test(low))return Promise.resolve('Hani 10+ free APIs fallback chain istemal karti hai: '+APIS.join(', ')+'. Ek fail ho to agli khud try hoti hai, aakhir mein website ka offline jawab milta hai.');
- var ref=q.match(/(\d{1,3})\s*[:.]\s*(\d{1,3})/);if(ref&&+ref[1]>=1&&+ref[1]<=114)return ayahAnswer(ref[1]+':'+ref[2]).catch(function(){return 'Ayah '+ref[1]+':'+ref[2]+' ke liye /search/ par likhein ya /surah/ se surah kholein.'});
+ var ref=q.match(/(\d{1,3})\s*[:.]\s*(\d{1,3})/);if(ref&&+ref[1]>=1&&+ref[1]<=114)return ayahAnswer(ref[1]+':'+ref[2]).catch(function(){return 'Ayah '+ref[1]+':'+ref[2]+' ke liye /search/ par likhein ya /read-quran/ se surah kholein.'});
  if(/namaz|prayer|azaan|azan/.test(low)){var city=cityFrom(q);if(city)return prayerAnswer(city).catch(function(){return 'Namaz times: /namaz-times/'});return Promise.resolve('Namaz times: /namaz-times/ ya sheher likhein, masalan Namaz times Lahore.');}
  if(/weather|mausam|temperature/.test(low))return weatherAnswer(cityFrom(q)||'Lahore').catch(function(){return 'Mausam abhi nahi mil saka, dobara try karein.'});
  if(/translate|tarjuma karo/.test(low))return translateAnswer(q).catch(function(){return tryAI(q)});
- if(/quote|motivational/.test(low))return getJSON('https://api.quotable.io/random',null,6000).then(function(j){return j.content+' - '+j.author}).catch(function(){return 'Aaj ki ayah parhein: /ayah-of-the-day/'});
+ if(/quote|motivational/.test(low))return getJSON('https://api.quotable.io/random',null,6000).then(function(j){return j.content+' - '+j.author}).catch(function(){return 'Aaj ki ayah parhein: /daily-ayat/'});
  for(var i=0;i<KB.length;i++){if(KB[i][0].test(q))return Promise.resolve(KB[i][1])}
  return tryAI(q).then(function(a){return a||('Maaf kijiye, is waqt live jawab nahi mil saka. Website par madad: '+PAGES)});
 }
