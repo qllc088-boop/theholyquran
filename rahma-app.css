@@ -103,3 +103,7 @@ main{min-height:100vh}
 body>section{visibility:hidden}
 body.rahma-loaded>section{visibility:visible}
 @media(max-width:900px){#surahGrid,.surah-grid,#surahList,.surah-list{min-height:6200px}*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+
+/* CLS: main reveal after picHome insert */
+main{visibility:hidden}
+body.rahma-loaded main{visibility:visible}
