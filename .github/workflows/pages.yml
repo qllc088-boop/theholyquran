@@ -79,6 +79,8 @@ jobs:
           open('_site/CNAME','w').write('www.theholyquran.site\n')
           print('built', sum(len(files) for _,_,files in os.walk('_site')), 'files')
           PY
+      - name: SEO AdSense Hani patch
+        run: node scripts/seo_patch.js/seo_patch.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
