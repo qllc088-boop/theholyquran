@@ -107,3 +107,11 @@ body.rahma-loaded>section{visibility:visible}
 /* CLS: main reveal after picHome insert */
 main{visibility:hidden}
 body.rahma-loaded main{visibility:visible}
+
+/* CLS v2: bigger reserve + section after grid */
+#surahGrid{min-height:5600px}
+#verseCard{min-height:220px}
+#prayerCard{min-height:180px}
+body>section{visibility:hidden!important}
+body.rahma-section>section{visibility:visible!important}
+@media(max-width:900px){#surahGrid{min-height:9000px}}
