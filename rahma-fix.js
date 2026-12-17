@@ -38,7 +38,7 @@ function cleanNewHomepage(){
     if(txt.length<25&&(txt.indexOf('Light')>-1||txt.indexOf('Dark')>-1||txt.indexOf('Prayer Method')>-1||txt.indexOf('Namaz Method')>-1))el.remove();
   });
 }
-function run(){try{fixText(document.body);removeDonate(document.body);cleanNewHomepage();}catch(e){}}
+function cleanShadow(root){if(!root||!root.querySelectorAll)return;root.querySelectorAll('*').forEach(function(el){if(el.shadowRoot)cleanShadow(el.shadowRoot);var x=el.textContent||'';if(x.length>20&&x.length<800&&(x.indexOf('Reading the Quran is easy')>-1||x.indexOf('Quran parhna asaan hai')>-1)&&el.tagName!=='MAIN'&&!el.id&&el.style)el.style.display='none';});} function run(){try{fixText(document.body);removeDonate(document.body);cleanNewHomepage();if(document.getElementById('langSelect'))cleanShadow(document);}catch(e){}} setInterval(run,1500);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 var queued=false;
 new MutationObserver(function(){
