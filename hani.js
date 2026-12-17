@@ -183,8 +183,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 ;/* Rahma v12: mobile-perfect, clear hero, keyboard-safe Hani, full-site training, 10 free API fallbacks */
-(function(){
-'use strict';
 (function(){'use strict';if(window.__rahmaV12)return;window.__rahmaV12=1;
 function $(s,r){return (r||document).querySelector(s)}
 function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
@@ -348,8 +346,6 @@ try{var mo=new MutationObserver(function(){cookieOffset();if(!$('.m12-what'))fix
 })();
 
 /* Rahma m14: bottom-nav icons visible, compact green hero, Hani girl avatar, keyboard-safe no-overlap panel */
-(function(){
-'use strict';
 (function(){var GIRL='<circle cx="32" cy="32" r="30" fill="#e9f7ee"/><path d="M32 5c12 0 20 10 20 23 0 15-9 26-20 26S12 43 12 28C12 15 20 5 32 5z" fill="#0b6b4f"/><ellipse cx="32" cy="30" rx="13" ry="15" fill="#f3cda8"/><path d="M19 29c1-9 6-14 13-14s12 5 13 14c-2-6-7-9-13-9s-11 3-13 9z" fill="#0b6b4f"/><circle cx="27" cy="30" r="1.9" fill="#263238"/><circle cx="37" cy="30" r="1.9" fill="#263238"/><circle cx="23.5" cy="35" r="2.6" fill="#f4a7b9" opacity=".75"/><circle cx="40.5" cy="35" r="2.6" fill="#f4a7b9" opacity=".75"/><path d="M27 37q5 4.5 10 0" fill="none" stroke="#8a4b2a" stroke-width="2" stroke-linecap="round"/><path d="M18 58c3-7 8-10 14-10s11 3 14 10z" fill="#12805c"/>';
 var css='#rahmaQuickBar{background:rgba(255,255,255,.98)!important;box-shadow:0 -4px 18px rgba(6,60,40,.16)!important}#rahmaQuickBar a{color:#14532d!important}#rahmaQuickBar a::before{font-size:1.18rem;line-height:1.15;display:block}#rahmaQuickBar a:nth-child(1)::before{content:"🏠"}#rahmaQuickBar a:nth-child(2)::before{content:"🕌"}#rahmaQuickBar a:nth-child(3)::before{content:"📖"}#rahmaQuickBar a:nth-child(4)::before{content:"🔖"}#rahmaQuickBar a:nth-child(5)::before{content:"🔔"}'
 +'#haniPanel{flex-direction:column!important;overflow:hidden!important;box-sizing:border-box!important;height:min(640px,calc(100dvh - 120px))!important;max-height:calc(100dvh - 24px)!important}#haniPanel>*{flex:0 0 auto!important;position:relative!important}#haniMsgs{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}#haniPanel .hani-chip{flex:0 0 auto!important}#haniForm{flex:0 0 auto!important}#haniInput{font-size:16px!important}.hani-fab svg{width:38px!important;height:38px!important;border-radius:50%!important}#haniPanel svg{border-radius:50%!important}'
@@ -380,7 +376,6 @@ setInterval(fit,350);
 
 /* Hani full-website training + greeting rules.
    Rule: 'Wa alaikum assalam' sirf salaam par. Hi/Hello par normal Hi jawab. */
-(function(){
 (function(){if(window.__haniTrained)return;window.__haniTrained=1;
 var SITE='https://www.theholyquran.site';
 var PAGES=[
@@ -464,7 +459,6 @@ window.haniLocalAnswer=localAnswer;
 
 /* Priority: greeting/training answers run before older handlers;
    dark button stays on top (never bottom). */
-(function(){
 (function(){function addMsg(text,who){var box=document.getElementById('haniMsgs');if(!box)return;var d=document.createElement('div');d.style.cssText='margin:8px 0;padding:11px 13px;border-radius:16px;white-space:pre-wrap;line-height:1.55;'+(who==='user'?'margin-left:36px;background:#0f766e;color:#fff':'margin-right:24px;background:rgba(15,118,110,.12)');d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight;}
 function handle(q){if(!window.haniLocalAnswer)return false;var a=window.haniLocalAnswer(q);if(!a)return false;addMsg(q,'user');addMsg(a,'bot');return true;}
 window.addEventListener('submit',function(e){if(!e.target||e.target.id!=='haniForm')return;var input=document.getElementById('haniInput');var q=input?input.value.trim():'';if(q&&handle(q)){e.preventDefault();e.stopPropagation();if(input)input.value='';}},true);
