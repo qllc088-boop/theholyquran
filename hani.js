@@ -181,3 +181,168 @@ function addNamazLink(){
 function init(){rename();buildHani();injectAudioMode();addNamazLink();closeDonateOnReload();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+;/* Rahma v12: mobile-perfect, clear hero, keyboard-safe Hani, full-site training, 10 free API fallbacks */
+(function(){
+'use strict';
+if(window.__rahmaV12)return;window.__rahmaV12=1;
+function $(s,r){return (r||document).querySelector(s)}
+function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function txt(el){return ((el&&el.textContent)||'').trim().replace(/\s+/g,' ')}
+var CSS=
+':root{--m12-cookie:0px;--m12-nav:64px}'+
+'html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}body{overflow-x:clip}img,video,iframe{max-width:100%}'+
+'@media (max-width:760px){'+
+'html,body{max-width:100vw;overflow-x:clip!important}'+
+'.wrap{padding-left:14px!important;padding-right:14px!important}'+
+'header .header-in,.header-in{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;padding:9px 0!important;min-height:56px;box-sizing:border-box}'+
+'.brand{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;flex:1 1 auto!important}'+
+'.brand-mark{width:36px!important;height:36px!important;flex:0 0 36px!important;font-size:1.05rem!important}'+
+'.brand-name{font-size:1.18rem!important;line-height:1.05!important;white-space:nowrap!important;min-width:0}.brand-name small{display:none!important}'+
+'nav.main{display:none!important}'+
+'.header-cta{display:flex!important;align-items:center!important;gap:6px!important;margin-left:auto!important;flex:0 0 auto!important}'+
+'.header-cta .btn,#installBtn,#installBtnW{padding:8px 12px!important;min-height:40px!important;font-size:.86rem!important;white-space:nowrap!important;border-radius:999px!important}'+
+'.menu-btn{width:40px!important;height:40px!important;flex:0 0 40px!important}.mobile-nav{max-height:calc(100dvh - 70px);overflow:auto}'+
+'section{scroll-margin-top:76px}.hero{padding:28px 0 8px!important;overflow:hidden!important}'+
+'.hero-ar{font-size:6.5rem!important;top:-8px!important;right:0!important;opacity:.05!important;pointer-events:none}'+
+'h1{font-size:clamp(2rem,10vw,2.9rem)!important;line-height:1.12!important;overflow-wrap:break-word}h2{overflow-wrap:break-word}'+
+'.hero p.lede{font-size:1rem!important;line-height:1.6!important}'+
+'.hero-ctas{display:flex!important;flex-wrap:wrap!important;gap:10px!important}.hero-ctas .btn{flex:1 1 150px;text-align:center;justify-content:center}'+
+'.hero-points{display:flex!important;flex-wrap:wrap!important;gap:8px 16px!important}.hero-photo img{max-height:380px!important}'+
+'.m12-hero{padding:24px 16px 28px!important;min-height:0!important;height:auto!important;overflow:hidden!important;box-sizing:border-box}'+
+'.m12-what{max-width:36ch;margin:0 auto 10px;text-align:center;color:#fff;position:relative;z-index:2}'+
+'.m12-what b{display:block;color:#f5c86b;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}'+
+'.m12-what span{display:block;font-size:.98rem;line-height:1.5;font-weight:650;text-shadow:0 1px 8px rgba(0,0,0,.35)}'+
+'.m12-ar{font-size:clamp(2.7rem,13vw,4.1rem)!important;line-height:1.55!important;margin:4px auto 10px!important;padding:10px 4px 2px!important;text-align:center!important;overflow:visible!important}'+
+'.m12-baaki{position:relative!important;top:auto!important;right:auto!important;left:auto!important;bottom:auto!important;display:flex!important;width:fit-content!important;max-width:92vw!important;margin:14px auto 2px!important;padding:9px 16px!important;font-size:.88rem!important;z-index:3!important;transform:none!important}'+
+'.m12-chips{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;width:100%!important;max-width:560px!important;margin:14px auto 0!important;box-sizing:border-box}'+
+'.m12-chip{flex:1 1 42%!important;max-width:49%!important;min-height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:9px 8px!important;font-size:.88rem!important;line-height:1.25!important;box-sizing:border-box!important;white-space:normal!important}.m12-chip:last-child{max-width:100%!important}'+
+'input,textarea,select{font-size:16px!important;max-width:100%;box-sizing:border-box}button,a.btn{min-height:44px}'+
+'#rahmaQuickBar{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:0!important;padding:5px 4px calc(5px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;z-index:9996!important;background:rgba(255,255,255,.96)!important;backdrop-filter:blur(14px);border-top:1px solid rgba(0,0,0,.1);box-shadow:0 -8px 28px rgba(0,0,0,.14)}'+
+'#rahmaQuickBar a,#rahmaQuickBar button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-height:50px!important;padding:5px 2px!important;font-size:11px!important;line-height:1.15!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;border-radius:12px!important}'+
+'body{padding-bottom:calc(var(--m12-nav) + env(safe-area-inset-bottom))!important}'+
+'#cookieBanner{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(var(--m12-nav) + 10px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:none!important;max-height:36dvh!important;overflow:auto!important;padding:14px!important;font-size:.92rem!important;line-height:1.45!important;z-index:9999!important;box-sizing:border-box!important;border-radius:18px!important}#cookieBanner button{min-height:44px!important;padding:9px 16px!important}'+
+'#haniFab{right:12px!important;bottom:calc(var(--m12-nav) + 12px + var(--m12-cookie) + env(safe-area-inset-bottom))!important;height:52px!important;min-height:52px!important;padding:5px 14px 5px 6px!important;gap:8px!important;font-size:15px!important;max-width:52vw!important;z-index:2147483000!important;transition:bottom .25s}'+
+'#haniFab svg{width:38px!important;height:38px!important;flex:0 0 38px!important}#haniFab small{display:none!important}'+
+'#haniFab.m12-mini{padding:5px!important;width:52px!important;justify-content:center!important}#haniFab.m12-mini>span:not(.hani-dot){display:none!important}'+
+'#themeBtn{left:12px!important;bottom:calc(var(--m12-nav) + 12px + var(--m12-cookie) + env(safe-area-inset-bottom))!important;width:46px!important;height:46px!important;min-height:46px!important;padding:0!important;font-size:20px!important;z-index:9997!important}'+
+'#haniPanel{left:8px!important;right:8px!important;width:auto!important;max-width:none!important;bottom:calc(var(--m12-nav) + 8px + env(safe-area-inset-bottom))!important;height:min(74dvh,640px)!important;max-height:calc(100dvh - var(--m12-nav) - 24px)!important;flex-direction:column!important;overflow:hidden!important;z-index:2147483001!important;border-radius:22px!important;box-sizing:border-box!important}'+
+'#haniPanel.m12-kb{left:6px!important;right:6px!important;max-height:none!important;border-radius:18px!important}'+
+'#haniMsgs{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px!important}'+
+'.hani-chip{min-height:40px!important}'+
+'#haniForm{flex:0 0 auto!important;padding:10px 10px calc(10px + env(safe-area-inset-bottom))!important;gap:8px!important}'+
+'#haniInput{flex:1 1 auto!important;min-width:0!important;min-height:48px!important;font-size:16px!important;padding:12px 14px!important}'+
+'#haniForm button{min-height:48px!important;flex:0 0 auto!important;padding:0 18px!important}'+
+'.m12-msg{overflow-wrap:anywhere;line-height:1.55}.m12-msg a{color:#0b6b4f;font-weight:700;text-decoration:underline}'+
+'}'+
+'@media (max-width:380px){.brand-name{font-size:1.05rem!important}.header-cta .btn,#installBtn{padding:8px 9px!important;font-size:.8rem!important}.brand-mark{width:33px!important;height:33px!important;flex-basis:33px!important}.m12-chip{font-size:.82rem!important}}';
+function injectCss(){if($('#rahma-v12-css'))return;var st=document.createElement('style');st.id='rahma-v12-css';st.textContent=CSS;document.head.appendChild(st)}
+function findSmall(sel,re,maxLen){var best=null;$all(sel).forEach(function(el){var t=txt(el);if(t&&t.length<=(maxLen||90)&&re.test(t)){if(!best||el.getElementsByTagName('*').length<best.getElementsByTagName('*').length)best=el}});return best}
+function fixHero(){
+ var baaki=findSmall('a,button',/Baaki Website Dekhein/i,60);if(baaki)baaki.classList.add('m12-baaki');
+ var ar=null;$all('h1,h2,h3,div,p,span').forEach(function(el){if(txt(el)==='القرآن المجيد'&&el.children.length===0)ar=el});
+ if(ar){ar.classList.add('m12-ar');var sec=ar.closest?ar.closest('section'):null;var host=sec||(ar.parentElement&&ar.parentElement.parentElement)||ar.parentElement;if(host)host.classList.add('m12-hero');
+  if(!$('.m12-what')){var what=document.createElement('div');what.className='m12-what';what.innerHTML='<b>Free Quran Website \u00b7 No Sign-Up</b><span>Rahma par Quran parhein \u2014 Urdu + English tarjuma, audio tilawat, namaz times, duas aur hadith, sab ek jagah.</span>';ar.parentNode.insertBefore(what,ar)}}
+ var labels=['114 Surahs','Urdu Tarjuma','English Translation','Audio Tilawat','Roman Urdu'];var found={};
+ $all('a,button,span,div,li').forEach(function(el){var t=txt(el);labels.forEach(function(l){if(t===l||(t.indexOf(l)===0&&t.length<l.length+4)){if(!found[l]||el.getElementsByTagName('*').length<found[l].getElementsByTagName('*').length)found[l]=el}})});
+ labels.forEach(function(l){var el=found[l];if(el){el.classList.add('m12-chip');if(el.parentElement)el.parentElement.classList.add('m12-chips')}});
+}
+function cookieOffset(){var c=$('#cookieBanner');var h=0;if(c&&c.offsetHeight&&getComputedStyle(c).display!=='none')h=c.offsetHeight+12;document.documentElement.style.setProperty('--m12-cookie',h+'px')}
+function panel(){return $('#haniPanel')}
+function isOpen(){var p=panel();return !!(p&&getComputedStyle(p).display!=='none')}
+function fitPanel(){var p=panel();if(!p||!isOpen())return;var vv=window.visualViewport;
+ if(vv&&vv.height<window.innerHeight-80){p.classList.add('m12-kb');p.style.top=(vv.offsetTop+6)+'px';p.style.height=(vv.height-12)+'px';p.style.bottom='auto'}
+ else{p.classList.remove('m12-kb');p.style.top='auto';p.style.height='';p.style.bottom=''}
+ var m=$('#haniMsgs');if(m)setTimeout(function(){m.scrollTop=m.scrollHeight},30)}
+function openPanel(){var p=panel();if(!p)return;p.style.display='flex';fitPanel();var m=$('#haniMsgs');if(m)m.scrollTop=m.scrollHeight;
+ if(!window.matchMedia||!window.matchMedia('(pointer:coarse)').matches){var i=$('#haniInput');if(i)i.focus()}}
+function closePanel(){var p=panel();if(p)p.style.display='none'}
+function addMsg(t,who){var m=$('#haniMsgs');if(!m)return null;var d=document.createElement('div');d.className='m12-msg';
+ d.style.cssText='white-space:pre-wrap;margin:0 0 10px;padding:11px 13px;border-radius:16px;max-width:92%;'+(who==='user'?'margin-left:auto;background:#0b6b4f;color:#fff;border-bottom-right-radius:5px':'margin-right:auto;background:rgba(11,107,79,.12);border-bottom-left-radius:5px');
+ d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight;return d}
+function linkify(s){return esc(s).replace(/(^|\s)(\/[a-z0-9][a-z0-9\-\/]*)/gi,'$1<a href="$2">$2</a>')}
+var PAGES='Home /, Quran reader /quran/, Surah list /surah/, Juz /juz/, Ayah of the Day /ayah-of-the-day/, Audio /audio/, Search /search/, Bookmarks /bookmarks/, Last Read /last-read/, Namaz Times /namaz-times/, Duas /duas/, Adhkar /adhkar/, Wazaif /wazaif/, Hadith /hadith/, Seerah /seerah/, Prophets /prophets/, Articles /articles/, Blog /blog/, Zakat Calculator /zakat-calculator/, Tasbeeh /tasbeeh/, Ramadan /ramadan/, 99 Names /99-names-of-allah/, Kalimas /kalimas/, Namaz Tareeqa /namaz-tareeqa/, Wudu /wudu/, Donate /donate/, About /about/, Contact /contact/, Privacy /privacy/, Terms /terms/';
+var KB=[
+ [/^(hi|hello|salam|assalam|aoa|hey)\b/i,'Wa alaikum assalam! Main Hani hoon, Rahma ki assistant. Quran, surah, ayah, namaz times, duas, hadith, zakat ya is website ke kisi page ke baare mein poochiye. Masalan: Ayah 2:255 sunao, ya Namaz times Lahore.'],
+ [/who are you|tum kaun|aap kaun|hani kaun|your name/i,'Main Hani hoon, Rahma (theholyquran.site) ki AI assistant. Main poori website par trained hoon: Quran reader, 114 surahs, Urdu/English/Roman tarjuma, audio, namaz times, duas, adhkar, hadith, seerah, zakat calculator, tasbeeh, Ramadan, bookmarks aur donate pages. Jo page chahiye, bas naam likh dein.'],
+ [/what can you|kya kar sakti|madad|options/i,'Main yeh kar sakti hoon: 1) Kisi ayah ka tarjuma (masalan 2:255) 2) Namaz times kisi sheher ke 3) Mausam 4) Urdu-English translation 5) Website ke har page ka rasta: '+PAGES],
+ [/ye website|yeh website|what is this website|website kya|rahma kya/i,'Rahma (theholyquran.site) ek free Quran website hai, no sign-up. Yahan Quran parhein Urdu + English tarjuma aur audio tilawat ke saath, namaz times dekhein, duas/adhkar/hadith parhein, zakat calculate karein aur tasbeeh karein. Shuru karein: /quran/ ya /surah/'],
+ [/qibla/i,'Qibla aur namaz times ke liye: /namaz-times/'],
+ [/zakat calcul|zakat kitni|zakat nikal/i,'Zakat calculate karein: /zakat-calculator/ sona, chandi, cash aur maal ki qeemat daalein, 2.5% zakat nikal ayegi. Zakat dene ke liye: /donate/'],
+ [/donate|sadaqah|donation|charity/i,'Donate / Sadaqah / Zakat: /donate/ wahan JazzCash, UPaisa aur bank details hain. Allah aapki madad qubool farmaye.'],
+ [/bookmark|saved ayah/i,'Bookmarks: /bookmarks/ kisi ayah par bookmark dabayein, yahan save hogi. Aakhri parhi jagah: /last-read/'],
+ [/last read|continue reading/i,'Jahan parhna chora tha wahan se continue karein: /last-read/'],
+ [/tasbeeh|tasbih/i,'Digital Tasbeeh: /tasbeeh/ Adhkar: /adhkar/'],
+ [/\bduas?\b/i,'Rozana duas: /duas/ subah/shaam, khana, safar, neend ki masnoon duas Urdu tarjume ke saath. Wazaif: /wazaif/'],
+ [/hadith|hadees/i,'Hadith collection: /hadith/ Main hadith invent nahi karti; source ke saath page par parhein.'],
+ [/seerah|seerat/i,'Seerat-un-Nabi: /seerah/ aur ambiya ki kahaniyan: /prophets/'],
+ [/99 names|allah ke naam|asma/i,'Allah ke 99 Naam matlab ke saath: /99-names-of-allah/'],
+ [/kalima/i,'6 Kalimas Urdu tarjume ke saath: /kalimas/'],
+ [/wudu|wuzu|ghusl/i,'Wudu ka tareeqa: /wudu/ namaz ka tareeqa: /namaz-tareeqa/'],
+ [/namaz tareeqa|namaz kaise|how to pray/i,'Namaz ka mukammal tareeqa: /namaz-tareeqa/ pehle wudu: /wudu/ times: /namaz-times/'],
+ [/ramadan|roza|sehri|iftar/i,'Ramadan: /ramadan/ rozay, sehri/iftar, Laylatul Qadr aur Ramadan duas.'],
+ [/audio|tilawat|recitation/i,'Audio tilawat: /audio/ ya kisi surah page par play dabayein. Reader: /quran/'],
+ [/\bjuz\b|\bpara\b/i,'30 Juz (Paray): /juz/'],
+ [/ayah of the day|aaj ki ayat|daily ayah/i,'Aaj ki Ayah: /ayah-of-the-day/'],
+ [/install|app download|home screen/i,'Header mein Install button dabayein, ya browser menu se Add to Home Screen. Phir Rahma app ki tarah khulegi aur offline bhi chalegi.'],
+ [/offline/i,'Rahma PWA hai: ek dafa khulne ke baad parhi hui surahs aur pages offline bhi milte hain.'],
+ [/dark mode|night mode|theme/i,'Dark / light mode ke liye neeche left wala moon/sun button dabayein.'],
+ [/contact|rabta/i,'Rabta: /contact/ email hello@rahmafoundation.org. About: /about/'],
+ [/privacy|terms|cookie/i,'Privacy: /privacy/ Terms: /terms/ hum sirf zaroori cookies istemal karte hain.'],
+ [/article|blog|mazmoon/i,'Islamic articles: /articles/ blog: /blog/'],
+ [/surah list|114 surah|tamam surah|all surah/i,'Tamam 114 Surahs: /surah/ Reader: /quran/'],
+ [/urdu tarjuma|urdu translation/i,'Urdu tarjuma har surah page par: /surah/ se surah chunein. Roman Urdu bhi available hai.'],
+ [/english translation/i,'English translation har surah page par: /surah/'],
+ [/roman urdu/i,'Roman Urdu tarjuma surah pages par: /surah/ se surah kholein aur Roman Urdu mode chunein.'],
+ [/all pages|sitemap|pages list|website map/i,'Poori website: '+PAGES]
+];
+function fetchT(url,opts,ms){opts=opts||{};return new Promise(function(resolve,reject){var c=('AbortController' in window)?new AbortController():null;if(c)opts.signal=c.signal;var t=setTimeout(function(){if(c)c.abort();reject(new Error('timeout'))},ms||8000);fetch(url,opts).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('http '+r.status);resolve(r)}).catch(function(e){clearTimeout(t);reject(e)})})}
+function getText(url,opts,ms){return fetchT(url,opts,ms).then(function(r){return r.text()})}
+function getJSON(url,opts,ms){return fetchT(url,opts,ms).then(function(r){return r.json()})}
+var APIS=['1 Pollinations AI openai','2 Pollinations AI mistral','3 Pollinations OpenAI-compatible POST','4 DuckDuckGo Instant Answer','5 Wikipedia','6 AlQuran Cloud','7 Quran.com API v4','8 Aladhan Prayer Times','9 Open-Meteo Geocoding+Forecast','10 MyMemory Translation','11 Quotable'];
+function cleanAI(t){t=String(t||'').trim();if(t.length<25)return '';if(/<html|error|rate limit|too many/i.test(t.slice(0,120)))return '';return t.slice(0,1800)}
+function aiPrompt(q){return 'You are Hani, friendly assistant of Rahma, a free Quran website theholyquran.site. Site pages: '+PAGES+'. Answer briefly in the same language/style as the user (Roman Urdu if they use Roman Urdu). Be respectful about Islam, never invent Quran verses or hadith; give references like 2:255 only when sure, and point to the relevant site page path. Question: '+q}
+function tryAI(q){var p=encodeURIComponent(aiPrompt(q));var chain=[
+ function(){return getText('https://text.pollinations.ai/'+p+'?model=openai',null,10000).then(cleanAI)},
+ function(){return getText('https://text.pollinations.ai/'+p+'?model=mistral',null,10000).then(cleanAI)},
+ function(){return getJSON('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'system',content:aiPrompt('')},{role:'user',content:q}]})},10000).then(function(j){return cleanAI(j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)})},
+ function(){return getJSON('https://api.duckduckgo.com/?q='+encodeURIComponent(q)+'&format=json&no_html=1&skip_disambig=1',null,7000).then(function(j){return cleanAI(j&&(j.AbstractText||j.Answer||(j.RelatedTopics&&j.RelatedTopics[0]&&j.RelatedTopics[0].Text)))})},
+ function(){return getJSON('https://en.wikipedia.org/w/api.php?action=opensearch&limit=1&namespace=0&format=json&origin=*&search='+encodeURIComponent(q),null,7000).then(function(j){var title=j&&j[1]&&j[1][0];if(!title)throw new Error('none');return getJSON('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title),null,7000)}).then(function(j){return cleanAI(j&&j.extract)})},
+ function(){return getJSON('https://api.quran.com/api/v4/search?q='+encodeURIComponent(q)+'&size=3',null,7000).then(function(j){var r=j&&j.search&&j.search.results;if(!r||!r.length)return '';return 'Quran mein mila: '+r.map(function(x){return x.verse_key+' - '+String(x.text||'').replace(/<[^>]+>/g,'')}).join('\n')+'\nPoora parhein: /search/'})}},
+ function(){return getJSON('https://api.alquran.cloud/v1/search/'+encodeURIComponent(q)+'/all/en',null,7000).then(function(j){var m=j&&j.data&&j.data.matches;if(!m||!m.length)return '';return 'Quran mein mila: '+m.slice(0,3).map(function(x){return x.surah.englishName+' '+x.surah.number+':'+x.numberInSurah+' - '+x.text}).join('\n')})}
+];var i=0;function next(){if(i>=chain.length)return Promise.resolve('');var fn=chain[i++];return fn().then(function(a){return a||next()}).catch(next)}return next()}
+function ayahAnswer(ref){return getJSON('https://api.alquran.cloud/v1/ayah/'+ref+'/editions/quran-uthmani,ur.jalandhry,en.asad',null,9000).then(function(j){var d=j&&j.data;if(!d||!d.length)throw new Error('none');var ar=d[0],ur=d[1],en=d[2];return ar.surah.englishName+' '+ref+'\n'+ar.text+(ur?'\nUrdu: '+ur.text:'')+(en?'\nEnglish: '+en.text:'')+'\nPoori surah: /surah/'})}
+function cityFrom(q){var cities=['Lahore','Karachi','Islamabad','Rawalpindi','Faisalabad','Multan','Peshawar','Quetta','Dubai','Abu Dhabi','Sharjah','Riyadh','Jeddah','Makkah','Madinah','London','New York','Toronto','Delhi','Mumbai','Dhaka','Kabul','Istanbul'];for(var i=0;i<cities.length;i++){if(new RegExp(cities[i],'i').test(q))return cities[i]}var m=q.match(/(?:in|mein|of)\s+([A-Za-z ]{3,30})$/i);return m?m[1].trim():''}
+function prayerAnswer(city){return getJSON('https://api.aladhan.com/v1/timingsByAddress?address='+encodeURIComponent(city)+'&method=1',null,9000).then(function(j){var t=j&&j.data&&j.data.timings;if(!t)throw new Error('none');return city+' namaz times: Fajr '+t.Fajr+', Sunrise '+t.Sunrise+', Dhuhr '+t.Dhuhr+', Asr '+t.Asr+', Maghrib '+t.Maghrib+', Isha '+t.Isha+'. Mazeed: /namaz-times/'})}
+function weatherAnswer(city){return getJSON('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(city),null,8000).then(function(j){var r=j&&j.results&&j.results[0];if(!r)throw new Error('none');return getJSON('https://api.open-meteo.com/v1/forecast?latitude='+r.latitude+'&longitude='+r.longitude+'&current=temperature_2m,relative_humidity_2m,wind_speed_10m',null,8000).then(function(w){var c=w.current;return r.name+' mausam: '+c.temperature_2m+'C, nami '+c.relative_humidity_2m+'%, hawa '+c.wind_speed_10m+' km/h.'})})}
+function translateAnswer(q){var toUrdu=/urdu mein|in urdu/i.test(q);var text=q.replace(/translate|tarjuma karo|urdu mein|english mein|in urdu|in english/gi,'').trim()||q;return getJSON('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+(toUrdu?'en|ur':'ur|en'),null,8000).then(function(j){var t=j&&j.responseData&&j.responseData.translatedText;if(!t)throw new Error('none');return t})}
+function answer(q){var low=q.toLowerCase();
+ if(/\bapis?\b|fallback|kaunsi ai|which ai/.test(low))return Promise.resolve('Hani 10+ free APIs fallback chain istemal karti hai: '+APIS.join(', ')+'. Ek fail ho to agli khud try hoti hai, aakhir mein website ka offline jawab milta hai.');
+ var ref=q.match(/(\d{1,3})\s*[:.]\s*(\d{1,3})/);if(ref&&+ref[1]>=1&&+ref[1]<=114)return ayahAnswer(ref[1]+':'+ref[2]).catch(function(){return 'Ayah '+ref[1]+':'+ref[2]+' ke liye /search/ par likhein ya /surah/ se surah kholein.'});
+ if(/namaz|prayer|azaan|azan/.test(low)){var city=cityFrom(q);if(city)return prayerAnswer(city).catch(function(){return 'Namaz times: /namaz-times/'});return Promise.resolve('Namaz times: /namaz-times/ ya sheher likhein, masalan Namaz times Lahore.');}
+ if(/weather|mausam|temperature/.test(low))return weatherAnswer(cityFrom(q)||'Lahore').catch(function(){return 'Mausam abhi nahi mil saka, dobara try karein.'});
+ if(/translate|tarjuma karo/.test(low))return translateAnswer(q).catch(function(){return tryAI(q)});
+ if(/quote|motivational/.test(low))return getJSON('https://api.quotable.io/random',null,6000).then(function(j){return j.content+' - '+j.author}).catch(function(){return 'Aaj ki ayah parhein: /ayah-of-the-day/'});
+ for(var i=0;i<KB.length;i++){if(KB[i][0].test(q))return Promise.resolve(KB[i][1])}
+ return tryAI(q).then(function(a){return a||('Maaf kijiye, is waqt live jawab nahi mil saka. Website par madad: '+PAGES)});
+}
+function ask(q){q=String(q||'').trim();if(!q)return;addMsg(q,'user');var wait=addMsg('Hani soch rahi hai...','bot');answer(q).then(function(a){if(wait)wait.innerHTML=linkify(a||'Jawab nahi mil saka.')}).catch(function(){if(wait)wait.innerHTML=linkify('Maaf kijiye, jawab nahi mil saka. Pages: '+PAGES)}).then(function(){var m=$('#haniMsgs');if(m)m.scrollTop=m.scrollHeight;fitPanel()})}
+document.addEventListener('click',function(e){if(!e.target.closest)return;
+ var f=e.target.closest('#haniFab');if(f){e.preventDefault();e.stopPropagation();if(isOpen())closePanel();else openPanel();return}
+ var c=e.target.closest('#haniClose');if(c){e.preventDefault();e.stopPropagation();closePanel();return}
+ var chip=e.target.closest('.hani-chip');if(chip){e.preventDefault();e.stopPropagation();openPanel();ask(txt(chip));return}
+ if(e.target.closest('#cookieAccept,#cookieDecline'))setTimeout(cookieOffset,350);
+},true);
+document.addEventListener('submit',function(e){if(e.target&&e.target.id==='haniForm'){e.preventDefault();e.stopPropagation();var i=$('#haniInput');var v=i?i.value.trim():'';if(i)i.value='';ask(v);if(i)i.focus()}},true);
+document.addEventListener('focusin',function(e){var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName)&&t.id!=='haniInput'){setTimeout(function(){try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}},380)}if(t&&t.id==='haniInput')setTimeout(fitPanel,120)});
+if(window.visualViewport){window.visualViewport.addEventListener('resize',fitPanel);window.visualViewport.addEventListener('scroll',fitPanel)}
+window.addEventListener('resize',function(){fitPanel();cookieOffset()});
+var lastY=window.scrollY||0;window.addEventListener('scroll',function(){var y=window.scrollY||0;var fab=$('#haniFab');if(fab){if(y>420&&y>lastY+8&&!isOpen())fab.classList.add('m12-mini');else if(y<lastY-8||y<420)fab.classList.remove('m12-mini')}lastY=y},{passive:true});
+window.haniAsk=function(q){openPanel();ask(q)};
+window.haniSend=function(q){if(q){openPanel();ask(q)}else{var i=$('#haniInput');if(i&&i.value.trim()){var v=i.value;i.value='';ask(v)}}};
+function init(){injectCss();fixHero();cookieOffset();fitPanel()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+setTimeout(init,700);setTimeout(init,2000);setTimeout(cookieOffset,3500);
+try{var mo=new MutationObserver(function(){cookieOffset();if(!$('.m12-what'))fixHero()});if(document.body)mo.observe(document.body,{childList:true})}catch(e){}
+})();
