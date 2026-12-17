@@ -184,3 +184,5 @@ add();document.addEventListener('DOMContentLoaded',add);setTimeout(add,600);setT
 (function(){var s=document.createElement('style');s.textContent='#rahmaHaniTop{left:12px!important;right:auto!important;top:calc(118px + env(safe-area-inset-top))!important}';(document.head||document.documentElement).appendChild(s);})();
 /* v21: top Hani avatar already hai, duplicate circle hide */
 (function(){var s=document.createElement('style');s.textContent='#rahmaHaniTop{display:none!important}';(document.head||document.documentElement).appendChild(s);})();
+/* v22: Juz number seedha, language select overlap band */
+(function(){var s=document.createElement('style');s.textContent='.card .num,.num{transform:none!important;rotate:0deg!important}select{max-width:170px}';(document.head||document.documentElement).appendChild(s);})();
