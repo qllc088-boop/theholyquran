@@ -64,7 +64,7 @@ jobs:
                   if 'quran-audio' in p and f == 'index.html':
                       s = re.sub(r'<title>[^<]*</title>', '<title>Quran Audio Arabic Urdu English Translation MP3 | Rahma</title>', s, count=1)
                   if f == 'sw.js':
-                      s = re.sub(r"rahma-v[0-9]+[a-z0-9-]*", 'rahma-v29-pages', s)
+                      s = re.sub(r"rahma-v[0-9]+[a-z0-9-]*", 'rahma-v30-noanim', s)
                       if '/namaz-method/' not in s:
                           s = s.replace("'/quran-audio/'", "'/quran-audio/','/namaz-method/'")
                   if f == 'manifest.webmanifest':
