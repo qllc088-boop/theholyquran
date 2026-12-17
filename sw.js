@@ -1,5 +1,5 @@
 /* Rahma Foundation service worker — offline-first shell, network-first pages */
-const VERSION='rahma-v19-2026-12-17';
+const VERSION='rahma-v20-2026-12-17';
 const SHELL=VERSION+'-shell', RUNTIME=VERSION+'-runtime';
 const PAGES=['./','read-quran/','namaz-times/','qibla-direction/','dua/','tasbeeh/','daily-ayat/','hadith/','99-names-of-allah/','islamic-calendar/','articles/','ramadan/','quran-audio/','bookmarks/','search/','tafseer/','translation/','zakat/','reminders/','widget/','privacy-policy/','offline/','terms-of-use/','disclaimer/','articles/how-to-read-quran-daily/','articles/benefits-of-reading-quran/','articles/surah-al-kahf-on-friday/','articles/ayatul-kursi-benefits/','articles/morning-evening-adhkar/','articles/importance-of-zakat/','articles/how-to-pray-tahajjud/','articles/benefits-of-fasting/','articles/dua-for-parents/','articles/importance-of-jummah/','articles/how-to-memorize-quran/','articles/laylatul-qadr-guide/','about-us/','contact-us/'];
 const CORE=['manifest.webmanifest','pwa.js','app-tools.js','hani.js','theme.js','assets/icon-192.png','assets/icon-512.png','home.js','quran-layout.css','quran-layout.js','assets/hero-800.webp'];
