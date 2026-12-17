@@ -182,3 +182,5 @@ function add(){if(!document.getElementById('rahmaFinalV19')){var s=document.crea
 add();document.addEventListener('DOMContentLoaded',add);setTimeout(add,600);setTimeout(add,1800);})();
 /* v20: Hani top left, profile overlap band */
 (function(){var s=document.createElement('style');s.textContent='#rahmaHaniTop{left:12px!important;right:auto!important;top:calc(118px + env(safe-area-inset-top))!important}';(document.head||document.documentElement).appendChild(s);})();
+/* v21: top Hani avatar already hai, duplicate circle hide */
+(function(){var s=document.createElement('style');s.textContent='#rahmaHaniTop{display:none!important}';(document.head||document.documentElement).appendChild(s);})();
