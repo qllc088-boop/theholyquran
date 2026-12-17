@@ -171,3 +171,5 @@ setInterval(scan,1500);document.addEventListener('click',function(){setTimeout(s
 (function(){function done(){document.body&&document.body.classList.add('rahma-loaded');}if(document.readyState==='complete')setTimeout(done,300);else window.addEventListener('load',function(){setTimeout(done,300);});setTimeout(done,2800);})();
 /* v17: reveal main on DOMContentLoaded */
 (function(){function done(){document.body&&document.body.classList.add('rahma-loaded');}if(document.readyState!=='loading')setTimeout(done,120);else document.addEventListener('DOMContentLoaded',function(){setTimeout(done,120);});})();
+/* v18: section reveal after surah grid */
+(function(){var n=0;var iv=setInterval(function(){n++;var g=document.getElementById('surahGrid');if(!g||g.children.length>10||n>20){document.body&&document.body.classList.add('rahma-section');clearInterval(iv);}},250);})();
