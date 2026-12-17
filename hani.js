@@ -185,7 +185,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 ;/* Rahma v12: mobile-perfect, clear hero, keyboard-safe Hani, full-site training, 10 free API fallbacks */
 (function(){
 'use strict';
-(function(){'use strict';if(window.__rahmaV12)return;window.__rahmaV12=1;
+if(window.__rahmaV12)return;window.__rahmaV12=1;
 function $(s,r){return (r||document).querySelector(s)}
 function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -344,5 +344,5 @@ window.haniSend=function(q){if(q){openPanel();ask(q)}else{var i=$('#haniInput');
 function init(){injectCss();fixHero();cookieOffset();fitPanel()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 setTimeout(init,700);setTimeout(init,2000);setTimeout(cookieOffset,3500);
-try{var mo=new MutationObserver(function(){cookieOffset();if(!$('.m12-what'))fixHero()});if(document.body)mo.observe(document.body,{childList:true})}catch(e){} )
+try{var mo=new MutationObserver(function(){cookieOffset();if(!$('.m12-what'))fixHero()});if(document.body)mo.observe(document.body,{childList:true})}catch(e){}
 })();
