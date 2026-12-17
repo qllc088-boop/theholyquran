@@ -1,0 +1,85 @@
+{
+ "name": "Rahma Foundation \u2014 Quran, Namaz Times, Dua",
+ "short_name": "Rahma Quran",
+ "description": "Read Quran with Urdu and English translation, namaz times, qibla, dua, tasbeeh, daily ayat and bookmarks \u2014 works offline after first visit.",
+ "id": ".",
+ "start_url": ".?source=pwa",
+ "scope": ".",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffffff",
+ "theme_color": "#05603a",
+ "lang": "en",
+ "dir": "ltr",
+ "categories": [
+  "books",
+  "education",
+  "lifestyle"
+ ],
+ "icons": [
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Namaz Times",
+   "short_name": "Namaz",
+   "url": "namaz-times/",
+   "icons": [
+    {
+     "src": "assets/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Daily Ayat",
+   "short_name": "Daily Ayat",
+   "url": "daily-ayat/",
+   "icons": [
+    {
+     "src": "assets/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "My Bookmarks",
+   "short_name": "Bookmarks",
+   "url": "bookmarks/",
+   "icons": [
+    {
+     "src": "assets/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Reminders",
+   "short_name": "Reminders",
+   "url": "reminders/",
+   "icons": [
+    {
+     "src": "assets/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

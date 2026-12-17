@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Today Widget — Next Prayer Daily Ayat Countdown</title><meta name="description" content="Today widget with next prayer countdown, namaz times, daily ayat, Hijri date, reading streak and bookmarks for your home screen. Free online."/><meta name="keywords" content="prayer widget, namaz widget, next prayer countdown, daily ayat widget, islamic widget, hijri date widget"/><meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://www.theholyquran.site/widget/"/><meta property="og:type" content="website"/><meta property="og:site_name" content="Rahma Foundation"/>
+<meta property="og:title" content="Today Widget — Next Prayer Daily Ayat Countdown"/><meta property="og:description" content="Today widget with next prayer countdown, namaz times, daily ayat, Hijri date, reading streak and bookmarks for your home screen. Free online."/><meta property="og:url" content="https://www.theholyquran.site/widget/"/><meta property="og:image" content="https://www.theholyquran.site/assets/og.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="theme-color" content="#05603a"/>
+<link rel="manifest" href="../manifest.webmanifest"/><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Today Widget — Next Prayer Daily Ayat Countdown", "description": "Today widget with next prayer countdown, namaz times, daily ayat, Hijri date, reading streak and bookmarks for your home screen. Free online.", "url": "https://www.theholyquran.site/widget/", "keywords": "prayer widget, namaz widget, next prayer countdown, daily ayat widget, islamic widget, hijri date widget", "inLanguage": ["en", "ur", "ar"], "isPartOf": {"@type": "WebSite", "name": "Rahma Foundation", "url": "https://www.theholyquran.site/"}}</script><style>*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;color:#123;background:#f7faf7;line-height:1.7}main{max-width:860px;margin:0 auto;padding:28px 18px 50px}h1{color:#05603a;line-height:1.25}h2{color:#05603a}nav{display:flex;flex-wrap:wrap;gap:8px 14px;padding:14px 18px;background:#05603a}nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}.card{background:#fff;border:1px solid #dce8dc;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.04)}a.btn,button.btn{display:inline-block;background:#05603a;color:#fff;padding:12px 22px;border:0;border-radius:10px;text-decoration:none;font-weight:700;cursor:pointer;font-size:1rem}button.ghost{background:#fff;color:#05603a;border:2px solid #05603a;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer}input,select{padding:11px;border:1px solid #b9cdb9;border-radius:9px;font-size:1rem;margin:4px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.time{text-align:center;background:#eef7ee;border-radius:12px;padding:16px}.time b{font-size:1.35rem;color:#05603a;display:block}.ar{font-size:1.7rem;line-height:2;text-align:right;direction:rtl}.muted{color:#567;font-size:.92rem}.big{font-size:3rem;font-weight:800;color:#05603a;text-align:center}footer{text-align:center;padding:20px;color:#567}footer a{color:#05603a}label.row{display:flex;align-items:center;gap:10px;padding:8px 0;font-weight:600}label.row input{width:20px;height:20px}</style><meta property="twitter:title" content="Today Widget — Next Prayer Daily Ayat Countdown"/><meta property="twitter:description" content="Today widget with next prayer countdown, namaz times, daily ayat, Hijri date, reading streak and bookmarks for your home screen. Free online."/></head>
+<body><nav><a href="../">Home</a><a href="../read-quran/">Quran</a><a href="../namaz-times/">Namaz Times</a><a href="../qibla-direction/">Qibla</a><a href="../dua/">Dua</a><a href="../tasbeeh/">Tasbeeh</a><a href="../daily-ayat/">Daily Ayat</a><a href="../hadith/">Hadith</a><a href="../bookmarks/">Bookmarks</a><a href="../reminders/">Reminders</a><a href="../widget/">Widget</a><a href="../articles/">Articles</a><a href="../zakat/">Zakat</a></nav><main><h1>Today Widget</h1><p>Your day at a glance — next prayer, daily ayat, Hijri date, streak and bookmarks. Install the app and add this page to your home screen for a widget-like shortcut.</p>
+<div class="card" style="text-align:center"><div class="muted" id="hijri">Loading date…</div>
+<div class="big" id="nextPrayer">—</div><div id="countdown" style="font-size:1.3rem;font-weight:700;color:#05603a"></div>
+<div class="grid" id="times" style="margin-top:16px"></div></div>
+<div class="card"><h2>Daily Ayat</h2><div class="ar" id="ayatAr"></div><p id="ayatEn" class="muted">Loading…</p>
+<p><button class="ghost" onclick="bookmarkAyat()">Bookmark Ayat</button> <a class="btn" href="../daily-ayat/">Open Daily Ayat</a></p></div>
+<div class="card"><div class="grid">
+<div class="time"><span>Reading streak</span><b id="streak">0 days</b></div>
+<div class="time"><span>Bookmarks</span><b id="bmCount">0</b></div>
+<div class="time"><span>Continue reading</span><b id="lastRead" style="font-size:1rem">—</b></div>
+</div><p style="text-align:center"><a class="btn" href="../bookmarks/">My Bookmarks</a> <a class="btn" href="../reminders/">Reminders</a></p></div>
+<div class="card"><h2>Add as home-screen widget</h2>
+<p><b>Android:</b> tap Install App, then long-press the app icon — shortcuts for Namaz, Daily Ayat, Bookmarks and Reminders appear. Or browser menu → Add to Home Screen while on this page.</p>
+<p><b>iPhone:</b> Share button → Add to Home Screen. The icon opens straight to this widget page if you add it from here.</p>
+<p><button class="btn" onclick="rahmaInstall()">Install App</button> <button class="ghost" onclick="rahmaOfflinePack()">Save Offline Pack</button></p></div>
+<div class="card"><h2>Put this widget on your website</h2><p class="muted">Copy this code into any website:</p>
+<textarea id="embed" readonly style="width:100%;min-height:74px;padding:10px;border:1px solid #b9cdb9;border-radius:9px"></textarea>
+<p><button class="ghost" onclick="copyEmbed()">Copy Embed Code</button></p></div><section class="card" data-seo-keywords="1"><h2>Today Widget — Next Prayer and Daily Ayat</h2><p>See next prayer countdown, today&#x27;s namaz times, daily ayat, Hijri date and your reading streak in one today widget.</p><p>Explore more: <a href="../read-quran/">Read Quran Online</a> · <a href="../namaz-times/">Namaz Times</a> · <a href="../daily-ayat/">Daily Ayat</a> · <a href="../dua/">Daily Duas</a></p></section></main><footer>Rahma Foundation · <a href="../privacy-policy/">Privacy Policy</a> · <a href="../terms-of-use/">Terms of Use</a> · <a href="../disclaimer/">Disclaimer</a></footer>
+<script>
+var AYAT=[["إِنَّ مَعَ الْعُسْرِ يُسْرًا","Indeed, with hardship comes ease. (94:6)"],
+["فَاذْكُرُونِي أَذْكُرْكُمْ","So remember Me; I will remember you. (2:152)"],
+["إِنَّ اللَّهَ مَعَ الصَّابِرِينَ","Indeed, Allah is with the patient. (2:153)"],
+["وَقُل رَّبِّ زِدْنِي عِلْمًا","Say: My Lord, increase me in knowledge. (20:114)"],
+["أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","Verily, in the remembrance of Allah do hearts find rest. (13:28)"],
+["وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا","Whoever is mindful of Allah — He makes a way out for him. (65:2)"],
+["إِنَّ اللَّهَ يُحِبُّ الْمُحْسِنِينَ","Indeed, Allah loves those who do good. (2:195)"]];
+var dayIdx=Math.floor(Date.now()/864e5)%AYAT.length;
+document.getElementById('ayatAr').textContent=AYAT[dayIdx][0];
+document.getElementById('ayatEn').textContent=AYAT[dayIdx][1];
+function bookmarkAyat(){var b=JSON.parse(localStorage.getItem('rahmaBookmarks')||'[]');
+ b.unshift({type:'Ayat',title:AYAT[dayIdx][0]+' — '+AYAT[dayIdx][1],url:location.href,date:new Date().toDateString()});
+ localStorage.setItem('rahmaBookmarks',JSON.stringify(b.slice(0,200)));refresh();
+ if(window.rahmaBanner)rahmaBanner('Ayat bookmarked ✓',3000);}
+try{document.getElementById('hijri').textContent=
+ new Intl.DateTimeFormat('en-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(new Date())+
+ ' · '+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}catch(e){}
+function refresh(){var st=JSON.parse(localStorage.getItem('rahmaStreak')||'{"count":0}');
+ document.getElementById('streak').textContent=st.count+(st.count===1?' day':' days');
+ document.getElementById('bmCount').textContent=JSON.parse(localStorage.getItem('rahmaBookmarks')||'[]').length;
+ var lr=JSON.parse(localStorage.getItem('rahmaLastRead')||'null');
+ if(lr)document.getElementById('lastRead').innerHTML='<a href="'+lr.url+'">'+lr.title+'</a>';}
+refresh();
+var PRAYERS=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'],times=null;
+function cityCfg(){return JSON.parse(localStorage.getItem('rahmaCity')||'{"lat":24.8608,"lng":67.0011,"tz":"Asia/Karachi"}');}
+function load(){var key='rahmaTimes-'+new Date().toDateString(),c=localStorage.getItem(key);
+ if(c){try{times=JSON.parse(c);draw();return;}catch(e){}}
+ var cfg=cityCfg(),d=new Date(),ds=d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear();
+ fetch('https://api.aladhan.com/v1/timings/'+ds+'?latitude='+cfg.lat+'&longitude='+cfg.lng+'&method=1&school=1&timezonestring='+encodeURIComponent(cfg.tz||'Asia/Karachi'))
+ .then(function(r){return r.json();}).then(function(j){times={};
+  PRAYERS.forEach(function(p){times[p]=j.data.timings[p].slice(0,5);});
+  localStorage.setItem(key,JSON.stringify(times));localStorage.setItem('rahmaTimesLast',JSON.stringify(times));draw();})
+ .catch(function(){var last=localStorage.getItem('rahmaTimesLast');
+  times=last?JSON.parse(last):{Fajr:'05:30',Sunrise:'06:50',Dhuhr:'12:30',Asr:'15:45',Maghrib:'18:05',Isha:'19:30'};draw();});}
+function draw(){document.getElementById('times').innerHTML=PRAYERS.map(function(p){
+ return '<div class="time"><span>'+p+'</span><b>'+times[p]+'</b></div>';}).join('');tick();}
+function tick(){if(!times)return;var now=new Date(),next=null,when=null;
+ PRAYERS.forEach(function(p){if(p==='Sunrise')return;var hm=times[p].split(':');
+  var d=new Date();d.setHours(+hm[0],+hm[1],0,0);
+  if(d>now&&(!when||d<when)){next=p;when=d;}});
+ if(!next){next='Fajr (tomorrow)';var hm=times.Fajr.split(':');
+  when=new Date(Date.now()+864e5);when.setHours(+hm[0],+hm[1],0,0);}
+ var s=Math.max(0,Math.floor((when-now)/1000));
+ var h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+ document.getElementById('nextPrayer').textContent=next;
+ document.getElementById('countdown').textContent='in '+h+'h '+m+'m '+sec+'s';}
+load();setInterval(tick,1000);
+document.getElementById('embed').value='<iframe src="https://www.theholyquran.site/widget/" width="100%" height="640" style="border:0;border-radius:14px" loading="lazy" title="Rahma Foundation Today Widget"></iframe>';
+function copyEmbed(){var t=document.getElementById('embed');t.select();
+ if(navigator.clipboard)navigator.clipboard.writeText(t.value);
+ if(window.rahmaBanner)rahmaBanner('Embed code copied ✓',3000);}
+</script><script src="../hani.js" defer></script><script src="../theme.js" defer></script><script src="../pwa.js" defer></script><script src="../app-tools.js" defer></script></body></html>

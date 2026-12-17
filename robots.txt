@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /donate/
+Disallow: /offline/
 
 Sitemap: https://www.theholyquran.site/sitemap.xml

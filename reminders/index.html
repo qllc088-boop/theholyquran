@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Namaz Reminders — Prayer Alerts and Daily Ayat</title><meta name="description" content="Set namaz reminders and prayer alerts, daily ayat reminder, Friday reminder and download a 7-day prayer calendar with alarms. Free online."/><meta name="keywords" content="namaz reminder, prayer reminder, prayer alerts, azan reminder, daily ayat reminder, namaz alarm, prayer calendar"/><meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://www.theholyquran.site/reminders/"/><meta property="og:type" content="website"/><meta property="og:site_name" content="Rahma Foundation"/>
+<meta property="og:title" content="Namaz Reminders — Prayer Alerts and Daily Ayat"/><meta property="og:description" content="Set namaz reminders and prayer alerts, daily ayat reminder, Friday reminder and download a 7-day prayer calendar with alarms. Free online."/><meta property="og:url" content="https://www.theholyquran.site/reminders/"/><meta property="og:image" content="https://www.theholyquran.site/assets/og.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="theme-color" content="#05603a"/>
+<link rel="manifest" href="../manifest.webmanifest"/><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Namaz Reminders — Prayer Alerts and Daily Ayat", "description": "Set namaz reminders and prayer alerts, daily ayat reminder, Friday reminder and download a 7-day prayer calendar with alarms. Free online.", "url": "https://www.theholyquran.site/reminders/", "keywords": "namaz reminder, prayer reminder, prayer alerts, azan reminder, daily ayat reminder, namaz alarm, prayer calendar", "inLanguage": ["en", "ur", "ar"], "isPartOf": {"@type": "WebSite", "name": "Rahma Foundation", "url": "https://www.theholyquran.site/"}}</script><style>*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;color:#123;background:#f7faf7;line-height:1.7}main{max-width:860px;margin:0 auto;padding:28px 18px 50px}h1{color:#05603a;line-height:1.25}h2{color:#05603a}nav{display:flex;flex-wrap:wrap;gap:8px 14px;padding:14px 18px;background:#05603a}nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}.card{background:#fff;border:1px solid #dce8dc;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.04)}a.btn,button.btn{display:inline-block;background:#05603a;color:#fff;padding:12px 22px;border:0;border-radius:10px;text-decoration:none;font-weight:700;cursor:pointer;font-size:1rem}button.ghost{background:#fff;color:#05603a;border:2px solid #05603a;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer}input,select{padding:11px;border:1px solid #b9cdb9;border-radius:9px;font-size:1rem;margin:4px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.time{text-align:center;background:#eef7ee;border-radius:12px;padding:16px}.time b{font-size:1.35rem;color:#05603a;display:block}.ar{font-size:1.7rem;line-height:2;text-align:right;direction:rtl}.muted{color:#567;font-size:.92rem}.big{font-size:3rem;font-weight:800;color:#05603a;text-align:center}footer{text-align:center;padding:20px;color:#567}footer a{color:#05603a}label.row{display:flex;align-items:center;gap:10px;padding:8px 0;font-weight:600}label.row input{width:20px;height:20px}</style><meta property="twitter:title" content="Namaz Reminders — Prayer Alerts and Daily Ayat"/><meta property="twitter:description" content="Set namaz reminders and prayer alerts, daily ayat reminder, Friday reminder and download a 7-day prayer calendar with alarms. Free online."/></head>
+<body><nav><a href="../">Home</a><a href="../read-quran/">Quran</a><a href="../namaz-times/">Namaz Times</a><a href="../qibla-direction/">Qibla</a><a href="../dua/">Dua</a><a href="../tasbeeh/">Tasbeeh</a><a href="../daily-ayat/">Daily Ayat</a><a href="../hadith/">Hadith</a><a href="../bookmarks/">Bookmarks</a><a href="../reminders/">Reminders</a><a href="../widget/">Widget</a><a href="../articles/">Articles</a><a href="../zakat/">Zakat</a></nav><main><h1>Namaz &amp; Daily Reminders</h1><p>Get a reminder for each prayer, a daily ayat reminder and a Friday reminder — free, on this device. No account, nothing is uploaded.</p>
+<div class="card"><h2>1. Allow notifications</h2><p id="perm" class="muted">Checking…</p>
+<p><button class="btn" onclick="askPerm()">Allow Notifications</button> <button class="ghost" onclick="testNote()">Send Test Reminder</button></p></div>
+<div class="card"><h2>2. Choose reminders</h2><div id="prayers"></div>
+<label class="row">Remind me <select id="before"><option value="0">at prayer time</option><option value="5">5 minutes before</option><option value="10">10 minutes before</option><option value="15">15 minutes before</option><option value="30">30 minutes before</option></select></label>
+<label class="row"><input type="checkbox" id="dailyAyat"> Daily Ayat reminder at <input type="time" id="dailyTime" value="07:00"></label>
+<label class="row"><input type="checkbox" id="friday"> Friday (Jummah) reminder at 11:00</label>
+<p><button class="btn" onclick="save()">Save Reminders</button></p><p id="status" class="muted"></p></div>
+<div class="card"><h2>3. Your city</h2><p class="muted">Prayer times use the city saved on the Namaz Times page, or Karachi by default. Last fetched times are kept on this device, so reminders also work offline.</p>
+<p><button class="ghost" onclick="locate()">Use My Location</button> <a class="btn" href="../namaz-times/">Open Namaz Times</a></p><p id="city" class="muted"></p></div>
+<div class="card"><h2>Works even when the site is closed — calendar file</h2>
+<p>Browsers cannot ring an alarm when the app is fully closed. Two ways around it: install this site as an app and keep it in recent apps, or download a calendar file with alarms for the next 7 days of prayers and import it into your phone calendar.</p>
+<p><button class="btn" onclick="downloadICS()">Download 7-Day Prayer Calendar (.ics)</button></p></div>
+<div class="card"><h2>Offline</h2><p>Save the whole site on this device — Quran pages, dua, tasbeeh, bookmarks and last prayer times then work without internet.</p>
+<p><button class="btn" onclick="rahmaOfflinePack()">Save Offline Pack</button> <button class="ghost" onclick="rahmaInstall()">Install App</button></p></div><section class="card" data-seo-keywords="1"><h2>Namaz and Daily Reminders</h2><p>Set prayer reminders for Fajr, Dhuhr, Asr, Maghrib and Isha, daily ayat alerts and a downloadable prayer calendar with alarms.</p><p>Explore more: <a href="../read-quran/">Read Quran Online</a> · <a href="../namaz-times/">Namaz Times</a> · <a href="../daily-ayat/">Daily Ayat</a> · <a href="../dua/">Daily Duas</a></p></section></main><footer>Rahma Foundation · <a href="../privacy-policy/">Privacy Policy</a> · <a href="../terms-of-use/">Terms of Use</a> · <a href="../disclaimer/">Disclaimer</a></footer>
+<script>
+var PRAYERS=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+var S=JSON.parse(localStorage.getItem('rahmaReminders')||'{"on":{"Fajr":1,"Dhuhr":1,"Asr":1,"Maghrib":1,"Isha":1},"before":10,"dailyAyat":1,"dailyTime":"07:00","friday":1}');
+document.getElementById('prayers').innerHTML=PRAYERS.map(function(p){
+ return '<label class="row"><input type="checkbox" id="on-'+p+'" '+(S.on[p]?'checked':'')+'> '+p+' reminder <span class="muted" id="t-'+p+'"></span></label>';}).join('');
+document.getElementById('before').value=String(S.before||0);
+document.getElementById('dailyAyat').checked=!!S.dailyAyat;
+document.getElementById('dailyTime').value=S.dailyTime||'07:00';
+document.getElementById('friday').checked=!!S.friday;
+function permText(){var el=document.getElementById('perm');
+ if(!('Notification' in window)){el.textContent='This browser does not support notifications. Use the calendar file below.';return;}
+ el.textContent=Notification.permission==='granted'?'Notifications are ON for this site ✓':
+  Notification.permission==='denied'?'Notifications are blocked in browser settings for this site. Allow them there, or use the calendar file below.':
+  'Notifications are not allowed yet — tap the button.';}
+permText();
+function askPerm(){if(!('Notification' in window))return;
+ Notification.requestPermission().then(function(){permText();schedule();});}
+function notify(title,body,url){
+ var opts={body:body,icon:(window.RAHMA_BASE||'../')+'assets/icon-192.png',badge:(window.RAHMA_BASE||'../')+'assets/icon-192.png',data:{url:url||location.href},tag:title};
+ if(navigator.serviceWorker&&navigator.serviceWorker.ready)
+  navigator.serviceWorker.ready.then(function(r){r.showNotification(title,opts);}).catch(function(){new Notification(title,opts);});
+ else if('Notification' in window&&Notification.permission==='granted')new Notification(title,opts);}
+function testNote(){if(Notification.permission!=='granted'){askPerm();return;}
+ notify('Rahma Foundation','Reminder test — your namaz reminders are working. Alhamdulillah.');}
+function cityCfg(){return JSON.parse(localStorage.getItem('rahmaCity')||'{"lat":24.8608,"lng":67.0011,"tz":"Asia/Karachi","name":"Karachi"}');}
+function showCity(){var c=cityCfg();document.getElementById('city').textContent='City: '+(c.name||'Saved location');}
+showCity();
+function locate(){navigator.geolocation&&navigator.geolocation.getCurrentPosition(function(p){
+ var c={lat:p.coords.latitude,lng:p.coords.longitude,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,name:'My location'};
+ localStorage.setItem('rahmaCity',JSON.stringify(c));showCity();loadTimes().then(schedule);},
+ function(){document.getElementById('city').textContent='Location not allowed — Karachi times are used.';});}
+function fetchDay(d){var c=cityCfg();
+ var ds=d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear();
+ var url='https://api.aladhan.com/v1/timings/'+ds+'?latitude='+c.lat+'&longitude='+c.lng+'&method=1&school=1&timezonestring='+encodeURIComponent(c.tz||'Asia/Karachi');
+ return fetch(url).then(function(r){return r.json();}).then(function(j){
+  var t=j.data.timings,out={};PRAYERS.concat(['Sunrise']).forEach(function(p){out[p]=t[p].slice(0,5);});
+  return out;});}
+function loadTimes(){var key='rahmaTimes-'+new Date().toDateString();
+ var cached=localStorage.getItem(key);
+ if(cached){try{return Promise.resolve(JSON.parse(cached));}catch(e){}}
+ return fetchDay(new Date()).then(function(t){localStorage.setItem(key,JSON.stringify(t));
+  localStorage.setItem('rahmaTimesLast',JSON.stringify(t));return t;})
+ .catch(function(){var last=localStorage.getItem('rahmaTimesLast');
+  return last?JSON.parse(last):{Fajr:'05:30',Sunrise:'06:50',Dhuhr:'12:30',Asr:'15:45',Maghrib:'18:05',Isha:'19:30'};});}
+var timers=[];
+function atTime(hm,minusMin){var p=hm.split(':'),d=new Date();
+ d.setHours(+p[0],+p[1]-minusMin,0,0);return d;}
+function schedule(){timers.forEach(clearTimeout);timers=[];
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ loadTimes().then(function(t){var now=Date.now(),next=[];
+  PRAYERS.forEach(function(p){var el=document.getElementById('t-'+p);if(el)el.textContent='— '+t[p];
+   if(!S.on[p])return;var when=atTime(t[p],+S.before||0);
+   if(when>now&&when-now<864e5){next.push(p+' '+t[p]);
+    timers.push(setTimeout(function(){notify(p+' '+(+S.before?'in '+S.before+' minutes':'time'),
+     'It is time to prepare for '+p+' prayer. May Allah accept it.',
+     (window.RAHMA_BASE||'../')+'namaz-times/');schedule();},when-now));}});
+  if(S.dailyAyat){var w=atTime(S.dailyTime||'07:00',0);
+   if(w>now)timers.push(setTimeout(function(){notify('Daily Ayat','Your ayat of the day is ready.',
+    (window.RAHMA_BASE||'../')+'daily-ayat/');schedule();},w-now));}
+  if(S.friday&&new Date().getDay()===5){var f=atTime('11:00',0);
+   if(f>now)timers.push(setTimeout(function(){notify('Jummah Mubarak','Remember Surah Al-Kahf and plenty of durood today.',
+    (window.RAHMA_BASE||'../')+'daily-ayat/');},f-now));}
+  document.getElementById('status').textContent=next.length?
+   'Reminders set for today: '+next.join(', ')+'. Keep the installed app in recent apps so they can ring.':
+   'All of today\u2019s selected prayer times have passed — reminders will set again tomorrow.';
+ });}
+function save(){PRAYERS.forEach(function(p){S.on[p]=document.getElementById('on-'+p).checked?1:0;});
+ S.before=+document.getElementById('before').value;
+ S.dailyAyat=document.getElementById('dailyAyat').checked?1:0;
+ S.dailyTime=document.getElementById('dailyTime').value||'07:00';
+ S.friday=document.getElementById('friday').checked?1:0;
+ localStorage.setItem('rahmaReminders',JSON.stringify(S));
+ if(Notification.permission!=='granted')askPerm();schedule();
+ if(window.rahmaBanner)rahmaBanner('Reminders saved ✓',3000);}
+function downloadICS(){var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rahma Foundation//Prayer Reminders//EN'];
+ var days=[];for(var i=0;i<7;i++)days.push(fetchDay(new Date(Date.now()+i*864e5)).catch(function(){return null;}));
+ Promise.all(days).then(function(all){all.forEach(function(t,i){if(!t)return;
+   var d=new Date(Date.now()+i*864e5);
+   PRAYERS.forEach(function(p){if(!S.on[p])return;var hm=t[p].split(':');
+    var start=new Date(d);start.setHours(+hm[0],+hm[1],0,0);
+    var end=new Date(start.getTime()+30*60000);
+    function fmt(x){return x.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';}
+    lines.push('BEGIN:VEVENT','UID:'+p+'-'+start.getTime()+'@theholyquran.site',
+     'DTSTAMP:'+fmt(new Date()),'DTSTART:'+fmt(start),'DTEND:'+fmt(end),
+     'SUMMARY:'+p+' Prayer','DESCRIPTION:Time for '+p+' prayer — Rahma Foundation',
+     'BEGIN:VALARM','TRIGGER:-PT'+(+S.before||0)+'M','ACTION:DISPLAY','DESCRIPTION:'+p+' prayer reminder','END:VALARM','END:VEVENT');});});
+  lines.push('END:VCALENDAR');
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'}));
+  a.download='rahma-prayer-reminders.ics';a.click();});}
+schedule();
+</script><script src="../hani.js" defer></script><script src="../theme.js" defer></script><script src="../pwa.js" defer></script><script src="../app-tools.js" defer></script></body></html>
