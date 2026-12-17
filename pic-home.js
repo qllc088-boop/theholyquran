@@ -59,7 +59,7 @@ function build(){
  document.getElementById('picNavHani').onclick=openHani;
  document.getElementById('picNavProfile').onclick=function(){prof.style.display=prof.style.display==='block'?'none':'block';};
  document.getElementById('picRecent').onclick=function(){document.getElementById('picSurahs').scrollIntoView({behavior:'smooth'});};
- fillCards();
+ loadCards();
  document.getElementById('picSearch').addEventListener('input',function(e){var q=e.target.value.toLowerCase();document.querySelectorAll('.pic-card').forEach(function(c){c.style.display=c.textContent.toLowerCase().indexOf(q)>-1?'':'none';});});
 }
 function loadCards(){fetch('https://api.alquran.cloud/v1/surah').then(function(r){return r.json();}).then(function(j){var grid=document.getElementById('picGrid');if(!grid)return;grid.innerHTML='';j.data.forEach(function(s){var a=document.createElement('a');a.className='pic-card';a.href='/read-quran/';a.innerHTML='<span class="arname">'+s.name+'</span><span class="pic-num">'+s.number+'</span><h3>'+s.englishName+'</h3><p>'+s.englishNameTranslation+' • '+s.revelationType+' • '+s.numberOfAyahs+' verses</p>';grid.appendChild(a);});}).catch(function(){fillCards();});} function fillCards(){
