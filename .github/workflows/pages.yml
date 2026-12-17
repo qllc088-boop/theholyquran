@@ -7,14 +7,18 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Never cancel an in-progress production deployment: cancelling mid-upload/deploy
+  # leaves the github-pages artifact half-registered and the next deploy fails with
+  # 'No artifacts named github-pages were found'. Queue instead; only the latest queued run runs.
+  cancel-in-progress: false
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
+    # Split build/deploy (official Pages structure): artifact upload must fully
+    # finish and register before deploy-pages looks it up. In a single job that lookup
+    # races artifact registration and intermittently fails with 'No artifacts named github-pages were found'.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -78,5 +82,49 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      - id: deployment
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url || steps.deployment_retry2.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      # Wait until the artifact uploaded by the build job is visible via the API
+      # before deploy-pages looks it up, so the lookup cannot race registration.
+      - name: Wait for github-pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..30}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[].name' | grep -qx 'github-pages'; then
+              echo "github-pages artifact is visible (attempt $attempt)."
+              exit 0
+            fi
+            echo "Artifact not visible yet (attempt $attempt/30); waiting 5s..."
+            sleep 5
+          done
+          echo "::warning::Artifact still not listed via API; proceeding anyway, deploy retries below cover the race."
+      # Retry deploy-pages on failure: its artifact lookup can still intermittently
+      # report 'No artifacts named github-pages were found' right after upload.
+      # A retry shortly after always finds it, so a transient race never fails the run
+      # or sends a failure email. Only if all three attempts fail does the job fail.
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before deploy retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+      - name: Deploy to GitHub Pages (retry)
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before final deploy retry
+        if: steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome == 'failure'
+        run: sleep 30
+      - name: Deploy to GitHub Pages (final retry)
+        if: steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome == 'failure'
+        
+        id: deployment_retry2
         uses: actions/deploy-pages@v4
