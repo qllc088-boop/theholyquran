@@ -389,7 +389,7 @@ var PAGES=[
 [['99 names','allah ke naam','asma ul husna','names of allah'],'99 Names of Allah','/99-names-of-allah/','Allah Taala ke 99 naam maani ke saath.'],
 [['calendar','hijri','islamic date','chand'],'Islamic Calendar','/islamic-calendar/','Hijri tareekh aur Islamic mahine.'],
 [['ramadan','roza','sehri','iftar'],'Ramadan','/ramadan/','Ramadan guide, roza, sehri aur iftar ki maloomat.'],
-[['audio','sunna','listen quran','qari'],'Quran Audio','/quran-audio/','Quran ki tilawat audio mein sunain.'],
+[['quran audio','audio sunna','audio','sunna','listen quran','qari'],'Quran Audio','/quran-audio/','Quran ki tilawat audio mein sunain.'],
 [['bookmark','save ayat','saved'],'Bookmarks','/bookmarks/','Save ki hui ayatein aur pages yahan milte hain.'],
 [['search quran','ayat search','lafz search'],'Search Quran','/search/','Quran mein lafz ya ayat search karein.'],
 [['tafseer','tafsir'],'Tafseer','/tafseer/','Ayat ki tafseer parhain.'],
@@ -399,13 +399,13 @@ var PAGES=[
 [['widget'],'Today Widget','/widget/','Aaj ki ayat aur namaz widget.'],
 [['donate','donation','sadaqah','sadqa','charity'],'Donate','/donate/','Rahma ke kaam mein sadaqah aur donation dein.'],
 [['namaz ka tarika','namaz method','salah method','namaz parhna'],'Namaz Ka Tarika','/namaz-method/','Namaz parhne ka mukammal tarika step by step.'],
-[['wudu','wazu','ablution'],'Wudu Ka Tarika','/wudu-ka-tarika/','Wudu karne ka sahi tarika.'],
+[['wudu','wazu','ablution'],'Wudu Ka Tarika','/namaz-method/','Wudu karne ka sahi tarika.'],
 [['article','mazmoon','blog'],'Articles','/articles/','Islami mazameen: sabr, shukr, tawakkul, parents, rizq aur bohat kuch.'],
-[['surah yaseen','yaseen','yasin'],'Surah Yaseen','/surah-yaseen/','Surah Yaseen (36) Arabic, Urdu tarjuma aur audio.'],
-[['surah kahf','kahf','jumma surah'],'Surah Al-Kahf','/surah-kahf/','Surah Al-Kahf (18), Jumma ko parhna masnoon hai.'],
-[['surah mulk','mulk'],'Surah Al-Mulk','/surah-mulk/','Surah Al-Mulk (67), raat ko parhna masnoon hai.'],
-[['surah rahman','rahman'],'Surah Ar-Rahman','/surah-rahman/','Surah Ar-Rahman (55) tarjume ke saath.'],
-[['ayat ul kursi','ayatul kursi','kursi'],'Ayat ul Kursi','/ayat-ul-kursi/','Ayat ul Kursi (2:255) fazeelat aur tarjuma.'],
+[['surah yaseen','yaseen','yasin'],'Surah Yaseen','/read-quran/#/surah/36','Surah Yaseen (36) Arabic, Urdu tarjuma aur audio.'],
+[['surah al kahf','al kahf','surah kahf','kahf','jumma surah'],'Surah Al-Kahf','/read-quran/#/surah/18','Surah Al-Kahf (18), Jumma ko parhna masnoon hai.'],
+[['surah al mulk','al mulk','surah mulk','mulk'],'Surah Al-Mulk','/read-quran/#/surah/67','Surah Al-Mulk (67), raat ko parhna masnoon hai.'],
+[['surah ar rahman','ar rahman','surah rahman','rahman'],'Surah Ar-Rahman','/read-quran/#/surah/55','Surah Ar-Rahman (55) tarjume ke saath.'],
+[['ayat ul kursi','ayatul kursi','kursi'],'Ayat ul Kursi','/articles/ayatul-kursi-benefits/','Ayat ul Kursi (2:255) fazeelat aur tarjuma.'],
 [['privacy'],'Privacy Policy','/privacy-policy/','Website ki privacy policy.'],
 [['terms'],'Terms of Use','/terms-of-use/','Website istemal ki sharaait.'],
 [['disclaimer'],'Disclaimer','/disclaimer/','Disclaimer page.']
@@ -425,7 +425,7 @@ function localAnswer(raw){
   return 'theholyquran.site par ye sab hai:\n'+PAGES.map(function(p){return '• '+p[1]+': '+SITE+p[2];}).join('\n');
  if(q.indexOf('hani')>=0&&(q.indexOf('kaun')>=0||q.indexOf('who')>=0||q.indexOf('tum')>=0||q.indexOf('aap')>=0))
   return 'Main Hani hoon, Rahma / theholyquran.site ki assistant. Mujhe poori website ki training hai: Quran (114 Surahs, 30 Juz), Namaz Times, Qibla, Dua, Tasbeeh, Daily Ayat, Hadith, 99 Names, Calendar, Ramadan, Audio, Bookmarks, Search, Tafseer, Translation, Zakat, Reminders, Articles aur Donate. Jo chahiye poochein, main sahi page ka link dungi.';
- var navWords=['page','link','kahan','where','open','kholo','khol','dikhao','show','website','site','button','jana','jao','parhna','parhain','read','calculator','direction','times'];
+ var navWords=['page','link','kahan','where','open','kholo','khol','dikhao','show','website','site','button','jana','jao','parhna','parhain','read','calculator','direction','times','about','kaise','kya hai','batao','bata','sunun','sunna','chahiye','fazeelat','benefits','parhun'];
  var wantsNav=navWords.some(function(w){return q.indexOf(w)>=0;})||q.split(' ').length<=3;
  if(!wantsNav)return null;
  var best=null,bestScore=0;
