@@ -83,3 +83,14 @@ summary{font-weight:700;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:720px){.nav{order:3;width:100%;justify-content:center}.hero{padding-top:1.6rem}.search{flex-direction:column}.search button{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 2026-12-18: sab animation band - text hilna/layout shift fix (early, head CSS) */
+html{scrollbar-gutter:stable}
+html,body{overflow-x:hidden!important;scroll-behavior:auto!important}
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.wave,[class*=wave],[class*=float],[class*=bounce],[class*=pulse],[class*=shake],[class*=wiggle]{animation:none!important;transform:none!important}
+.reveal,.fade-in,.fade-up,.animate-in,[data-reveal],[data-aos]{opacity:1!important;transform:none!important;visibility:visible!important}
+.picHaniBtn,.hani-fab{animation:none!important;transform:none!important;bottom:calc(88px + env(safe-area-inset-bottom))!important;right:12px!important;z-index:60!important;max-width:calc(100vw - 24px)!important}
+#haniPanel{bottom:calc(150px + env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 170px)!important;z-index:70!important}
+#profilePanel,#profileSheet,.profile-panel,.profile-sheet,.profile-modal{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;z-index:999!important}
+@media(max-width:640px){.picHaniBtn,.hani-fab{height:48px!important;font-size:14px!important}body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}}
