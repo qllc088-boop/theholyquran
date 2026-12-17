@@ -213,7 +213,7 @@ function init(){
   $("themeBtn").addEventListener("click",function(){document.body.classList.toggle("dark");store("rahma-theme-v2",document.body.classList.contains("dark")?"dark":"light");});
   var params=new URLSearchParams(location.search);
   var initial=params.get("lang")||store("rahma-lang-v2")||"en";
-  $("langSelect").addEventListener("change",function(){applyLang(this.value);});
+  $("langSelect").addEventListener("change",function(){store("rahma-lang-v2",this.value);var u=new URL(location.href);if(this.value==="en")u.searchParams.delete("lang");else u.searchParams.set("lang",this.value);location.href=u.toString();});
   $("filterInput").addEventListener("input",function(){renderSurahs(this.value);});
   $("tabSurah").addEventListener("click",function(){$("tabSurah").setAttribute("aria-selected","true");$("tabJuz").setAttribute("aria-selected","false");$("surahGrid").hidden=false;$("juzGrid").hidden=true;$("filterInput").hidden=false;});
   $("tabJuz").addEventListener("click",function(){$("tabJuz").setAttribute("aria-selected","true");$("tabSurah").setAttribute("aria-selected","false");$("surahGrid").hidden=true;$("juzGrid").hidden=false;$("filterInput").hidden=true;});
