@@ -364,3 +364,6 @@ document.addEventListener('focusout',function(){setTimeout(fit,80)});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fit);else fit();
 setInterval(fit,350);
 })();
+
+/* Rahma m15: Hani messages clear of header, hero title clear of back button */
+(function(){'use strict';var css='#haniMsgs{padding-top:16px!important;scroll-padding-top:16px!important}#haniPanel>div:first-child{flex:0 0 auto!important}@media(max-width:640px){.quran-hero .q-ar-title{margin-top:16px!important}}';function add(){if(document.getElementById('rahma-m15'))return;var s=document.createElement('style');s.id='rahma-m15';s.textContent=css;(document.head||document.documentElement).appendChild(s)}var was=false;function tick(){add();var p=document.getElementById('haniPanel');var open=!!(p&&p.style.display&&p.style.display!=='none');if(open&&!was){var m=document.getElementById('haniMsgs');if(m)m.scrollTop=0}was=open}add();setInterval(tick,350)})();
