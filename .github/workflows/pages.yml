@@ -44,7 +44,7 @@ jobs:
                   except Exception:
                       continue
                   orig = s
-                  s = s.replace('Rahma Foundation', 'Rahma').replace('RahmaFoundation', 'Rahma')
+                  s = s.replace('Rahma Foundation', 'Rahma').replace('RahmaFoundation', 'Rahma'); s = re.sub(r'<a[^>]+href="[^"]*donate[^"]*"[^>]*>.*?</a>', '', s, flags=re.I|re.S); s = re.sub(r'<a[^>]+href="[^"]*foundation[^"]*"[^>]*>.*?</a>', '', s, flags=re.I|re.S)
                   if f.lower().endswith('.html'):
                       if 'name="keywords"' in s:
                           s = re.sub(r'<meta name="keywords" content="[^"]*">', '<meta name="keywords" content="' + KW + '">', s)
