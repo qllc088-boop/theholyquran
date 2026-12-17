@@ -1,4 +1,4 @@
-/* Rahma site-wide fixes: English-first labels, no Donate button. Injected by Pages workflow into every page. */
+/* Rahma site-wide fixes: English-first labels, no Donate button, clean legacy injections on the new homepage. Injected by Pages workflow into every page. */
 (function(){
 'use strict';
 var MAP={
@@ -6,7 +6,8 @@ var MAP={
 'Yeh page nahi mila':'Page not found','Yeh page nahi mila.':'Page not found.',
 'Bismillah Rahman Raheem':'Bismillah ar-Rahman ar-Rahim',
 'Aap of pasandeeda Surah':'Your favourite Surah',
-'Home Page':'Home','Wapas Home':'Back to Home','Home Wapas':'Back to Home'
+'Home Page':'Home','Wapas Home':'Back to Home','Home Wapas':'Back to Home',
+'Roz sirf 10 minute parho. 7 din mein bunyadi parhna asaan ho jayega.':'Read for just 10 minutes a day. In 7 days, basic reading will become easier.'
 };
 function fixText(root){
   if(!root||!root.querySelectorAll)return;
@@ -26,7 +27,18 @@ function removeDonate(root){
     }
   });
 }
-function run(){try{fixText(document.body);removeDonate(document.body);}catch(e){}}
+function cleanNewHomepage(){
+  if(!document.getElementById('langSelect'))return;
+  document.querySelectorAll('select').forEach(function(el){
+    if(el.id!=='langSelect'){(el.closest('label')||el).remove();}
+  });
+  document.querySelectorAll('button,a').forEach(function(el){
+    var txt=(el.textContent||'').trim();
+    if(el.id==='themeBtn')return;
+    if(txt==='Light'||txt==='Dark'||txt==='Prayer Method')el.remove();
+  });
+}
+function run(){try{fixText(document.body);removeDonate(document.body);cleanNewHomepage();}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 var queued=false;
 new MutationObserver(function(){
