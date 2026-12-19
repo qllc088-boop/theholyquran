@@ -52,9 +52,9 @@ jobs:
                           s = s.replace('</head>', '<meta name="keywords" content="' + KW + '"></head>', 1)
                       if 'scrollRestoration' not in s and '<head' in s:
                           s = re.sub(r'(<head[^>]*>)', r'\1' + GA + GUARD, s, count=1)
-                      s = s.replace('/hani.js"', '/hani.js?v=28"'); s = re.sub(r'/rahma-fix\.js(\?v=[0-9]+)?', '/rahma-fix.js?v=139', s).replace("/hani.js'", "/hani.js?v=28'")
+                      s = s.replace('/hani.js"', '/hani.js?v=28"'); s = re.sub(r'/rahma-fix\.js(\?v=[0-9]+)?', '/rahma-fix.js?v=140', s).replace("/hani.js'", "/hani.js?v=28'")
                       if 'hani.js' not in s and '</body>' in s:
-                          s = s.replace('</body>', '<script src="/hani.js?v=28" defer></script><script src="/rahma-fix.js?v=139" defer></script></body>', 1)
+                          s = s.replace('</body>', '<script src="/hani.js?v=28" defer></script><script src="/rahma-fix.js?v=140" defer></script></body>', 1)
                       if 'apple-mobile-web-app-capable' not in s and '</head>' in s:
                           s = s.replace('</head>', '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rahma"><meta name="theme-color" content="#064e3b"></head>', 1)
                   if p.endswith(os.path.join('_site','index.html')):
@@ -64,7 +64,7 @@ jobs:
                   if 'quran-audio' in p and f == 'index.html':
                       s = re.sub(r'<title>[^<]*</title>', '<title>Quran Audio Arabic Urdu English Translation MP3 | Rahma</title>', s, count=1)
                   if f == 'sw.js':
-                      s = re.sub(r"rahma-v[0-9]+[a-z0-9-]*", 'rahma-v43-niqab-final', s)
+                      s = re.sub(r"rahma-v[0-9]+[a-z0-9-]*", 'rahma-v44-niqab-final', s)
                       if '/namaz-method/' not in s:
                           s = s.replace("'/quran-audio/'", "'/quran-audio/','/namaz-method/'")
                   if f == 'manifest.webmanifest':
