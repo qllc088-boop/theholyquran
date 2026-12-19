@@ -1,0 +1,17 @@
+# Rahma — The Holy Quran
+
+> Rahma (https://www.theholyquran.site) is a free Quran website: read all 114 surahs with Arabic, Roman Arabic, Urdu, Roman Urdu and English translation plus audio, namaz (prayer) times, Qibla direction, duas, tasbeeh, 99 Names of Allah and daily ayat. No sign-up needed.
+
+## Main sections
+- [Read Quran Online](https://www.theholyquran.site/read-quran/): all 114 surahs with translation and audio.
+- [Namaz Times](https://www.theholyquran.site/namaz-times/): prayer times by city.
+- [Qibla Direction](https://www.theholyquran.site/qibla-direction/)
+- [99 Names of Allah](https://www.theholyquran.site/99-names-of-allah/)
+- [Daily Ayat](https://www.theholyquran.site/daily-ayat/)
+- [Zakat Calculator](https://www.theholyquran.site/zakat/)
+- [Articles](https://www.theholyquran.site/articles/): Ayatul Kursi, Surah Al-Kahf and more guides.
+
+## About
+- [About Rahma](https://www.theholyquran.site/about-us/)
+- [Contact](https://www.theholyquran.site/contact-us/)
+- Sitemap: https://www.theholyquran.site/sitemap.xml

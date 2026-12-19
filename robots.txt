@@ -3,4 +3,44 @@ Allow: /
 Disallow: /donate/
 Disallow: /offline/
 
+User-agent: GPTBot
+Allow: /
+Disallow: /donate/
+Disallow: /offline/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /donate/
+Disallow: /offline/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /donate/
+Disallow: /offline/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /donate/
+Disallow: /offline/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /donate/
+Disallow: /offline/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /donate/
+Disallow: /offline/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /donate/
+Disallow: /offline/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /donate/
+Disallow: /offline/
+
 Sitemap: https://www.theholyquran.site/sitemap.xml
