@@ -197,7 +197,7 @@ var css='.pic-hasbun{text-align:center;margin:16px 0 8px;padding:18px 14px;borde
 +'.pic-hasbun-en{font-size:25px;line-height:1.25;font-weight:900;color:#ffe1a8;margin-top:2px}'
 +'.pic-hasbun-mean{font-size:14px;line-height:1.5;color:#eafff5;margin-top:6px}'
 +'.pic-hani .face svg,#picNav .haniNav .ic svg,.hani-face svg,.hani-ava svg{width:100%;height:100%;display:block}'
-+'.pic-hani small b{color:#0b6b4f!important}'
++'.pic-hani small b{color:#0b6b4f!important}.picHaniBtn{background:linear-gradient(135deg,#0b6b4f,#073f2f)!important;color:#fff!important}.picHaniBtn small{color:#ffe1a8!important}.picHaniGirl{background:#e9f7ef!important;overflow:hidden!important}'
 +'@media(min-width:900px){html,body{width:100%!important;max-width:none!important}'
 +'#picHome{max-width:none!important;width:100%!important;margin:0!important;padding:34px 56px 130px!important;box-sizing:border-box!important}'
 +'.pic-hello h1{font-size:52px!important}.pic-hani{width:150px!important}.pic-hani .face{width:132px!important;height:132px!important}'
@@ -205,7 +205,7 @@ var css='.pic-hasbun{text-align:center;margin:16px 0 8px;padding:18px 14px;borde
 +'.pic-hasbun-ar{font-size:64px!important}.pic-hasbun-en{font-size:36px!important}.pic-hasbun-mean{font-size:17px!important}'
 +'.pic-grid{grid-template-columns:repeat(4,1fr)!important;gap:18px!important}'
 +'#picNav{width:min(980px,calc(100% - 64px))!important;bottom:20px!important;padding:14px 28px!important}'
-+'main{max-width:none!important;width:100%!important}.wrap,.container{max-width:1440px!important;width:100%!important;box-sizing:border-box!important}}'
++'main{max-width:none!important;width:100%!important}.wrap,.container{max-width:none!important;padding-left:56px!important;padding-right:56px!important;width:100%!important;box-sizing:border-box!important}}'
 +'@media(min-width:1500px){.pic-grid{grid-template-columns:repeat(5,1fr)!important}}';
 function addStyle(){if(document.getElementById('rahmaV27'))return;var s=document.createElement('style');s.id='rahmaV27';s.textContent=css;(document.head||document.documentElement).appendChild(s);}
 function fixHani(){
