@@ -188,3 +188,32 @@ add();document.addEventListener('DOMContentLoaded',add);setTimeout(add,600);setT
 (function(){var s=document.createElement('style');s.textContent='.card .num,.num{transform:none!important;rotate:0deg!important}select{max-width:170px}';(document.head||document.documentElement).appendChild(s);})();
 /* v23: language select neeche, top overlap band */
 (function(){function fix(){document.querySelectorAll('select').forEach(function(s){if(s.textContent.indexOf('Roman Urdu')>-1){s.style.setProperty('position','fixed','important');s.style.setProperty('top','auto','important');s.style.setProperty('bottom','calc(96px + env(safe-area-inset-bottom))','important');s.style.setProperty('left','12px','important');s.style.setProperty('right','auto','important');s.style.setProperty('width','170px','important');s.style.setProperty('z-index','59','important');}});}fix();setTimeout(fix,700);setTimeout(fix,1800);})();
+
+/* v27: pink Hani removed - abaya+niqab Hani har jagah (name Hani), green verse card par Hasbunallah bara, PC full width (mobile jaisa nahi), baqi colors same */
+(function(){'use strict';if(window.__rahmaV27)return;window.__rahmaV27=1;
+var NIQAB='<svg class="niqab-hani" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hani"><circle cx="50" cy="50" r="49" fill="#e9f7ef"/><path d="M14 100c3-24 16-36 36-36s33 12 36 36z" fill="#141c26"/><path d="M50 64v36" stroke="#c9a227" stroke-width="2.4" stroke-dasharray="4 3"/><ellipse cx="50" cy="40" rx="25" ry="29" fill="#10161f"/><ellipse cx="50" cy="36" rx="15.5" ry="10.5" fill="#f2c9a4"/><path d="M34.5 42q15.5 9 31 0l-2 24q-13.5 7-27 0z" fill="#1b2531"/><path d="M34.5 42q15.5 9 31 0" fill="none" stroke="#c9a227" stroke-width="1.8"/><ellipse cx="43.5" cy="36" rx="2.7" ry="3.4" fill="#161616"/><ellipse cx="56.5" cy="36" rx="2.7" ry="3.4" fill="#161616"/><circle cx="44.4" cy="34.8" r="0.9" fill="#fff"/><circle cx="57.4" cy="34.8" r="0.9" fill="#fff"/><path d="M39.5 30.5q4-2.4 8 0M52.5 30.5q4-2.4 8 0" fill="none" stroke="#3a2a1c" stroke-width="1.7" stroke-linecap="round"/><path d="M25 40q0-27 25-27t25 27" fill="none" stroke="#c9a227" stroke-width="2" opacity=".75"/></svg>';
+var css='.pic-hasbun{text-align:center;margin:16px 0 8px;padding:18px 14px;border:1px solid rgba(255,225,168,.55);border-radius:20px;background:rgba(255,255,255,.10)}'
++'.pic-hasbun-ar{font-size:40px;line-height:1.8;font-weight:800;color:#fff}'
++'.pic-hasbun-en{font-size:25px;line-height:1.25;font-weight:900;color:#ffe1a8;margin-top:2px}'
++'.pic-hasbun-mean{font-size:14px;line-height:1.5;color:#eafff5;margin-top:6px}'
++'.pic-hani .face svg,#picNav .haniNav .ic svg,.hani-face svg,.hani-ava svg{width:100%;height:100%;display:block}'
++'.pic-hani small b{color:#0b6b4f!important}'
++'@media(min-width:900px){html,body{width:100%!important;max-width:none!important}'
++'#picHome{max-width:none!important;width:100%!important;margin:0!important;padding:34px 56px 130px!important;box-sizing:border-box!important}'
++'.pic-hello h1{font-size:52px!important}.pic-hani{width:150px!important}.pic-hani .face{width:132px!important;height:132px!important}'
++'.pic-verse{padding:42px 56px!important;border-radius:32px!important}.pic-verse .ar{font-size:44px!important;text-align:center!important}'
++'.pic-hasbun-ar{font-size:64px!important}.pic-hasbun-en{font-size:36px!important}.pic-hasbun-mean{font-size:17px!important}'
++'.pic-grid{grid-template-columns:repeat(4,1fr)!important;gap:18px!important}'
++'#picNav{width:min(980px,calc(100% - 64px))!important;bottom:20px!important;padding:14px 28px!important}'
++'main{max-width:none!important;width:100%!important}.wrap,.container{max-width:1440px!important;width:100%!important;box-sizing:border-box!important}}'
++'@media(min-width:1500px){.pic-grid{grid-template-columns:repeat(5,1fr)!important}}';
+function addStyle(){if(document.getElementById('rahmaV27'))return;var s=document.createElement('style');s.id='rahmaV27';s.textContent=css;(document.head||document.documentElement).appendChild(s);}
+function fixHani(){
+ document.querySelectorAll('.pic-hani .face,#picNav .haniNav .ic,.hani-face,.hani-ava').forEach(function(el){if(el.innerHTML.indexOf('niqab-hani')>-1)return;el.innerHTML=NIQAB;if(el.dataset)el.dataset.niqab='1';el.style.background='transparent';});
+ document.querySelectorAll('svg').forEach(function(sv){if(sv.classList&&sv.classList.contains('niqab-hani'))return;var h='';try{h=sv.innerHTML||'';}catch(e){}if(h.indexOf('f6a8c1')>-1||h.indexOf('F6A8C1')>-1){var w=document.createElement('span');w.innerHTML=NIQAB;var n=w.firstChild;if(sv.parentNode&&n){n.setAttribute('width','100%');n.setAttribute('height','100%');sv.parentNode.replaceChild(n,sv);}}});
+}
+function fixVerse(){var v=document.querySelector('.pic-verse');if(!v||v.querySelector('.pic-hasbun'))return;var d=document.createElement('div');d.className='pic-hasbun';d.innerHTML='<div class="pic-hasbun-ar" lang="ar" dir="rtl">\u062d\u064e\u0633\u0652\u0628\u064f\u0646\u064e\u0627 \u0671\u0644\u0644\u064e\u0651\u0647\u064f \u0648\u064e\u0646\u0650\u0639\u0652\u0645\u064e \u0671\u0644\u0652\u0648\u064e\u0643\u0650\u064a\u0644\u064f</div><div class="pic-hasbun-en">Hasbunallah wa ni\'mal wakeel</div><div class="pic-hasbun-mean">Allah is sufficient for us, and He is the best Disposer of affairs. (3:173)</div>';var ar=v.querySelector('.ar');if(ar)v.insertBefore(d,ar);else v.appendChild(d);}
+function apply(){try{addStyle();fixHani();fixVerse();}catch(e){}}
+apply();document.addEventListener('DOMContentLoaded',apply);setInterval(apply,600);
+try{new MutationObserver(function(){fixHani();fixVerse();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+})();
