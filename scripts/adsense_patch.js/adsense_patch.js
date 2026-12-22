@@ -104,6 +104,7 @@ try {
       }
     }
     for (const name of fs.readdirSync(ROOT)) {
+      if (['donate', 'offline', 'zakat-calculator'].includes(name)) continue;
       const p = path.join(ROOT, name);
       if (fs.statSync(p).isDirectory() && fs.existsSync(path.join(p, 'index.html'))) addUrl('/' + name + '/', '0.7');
     }
